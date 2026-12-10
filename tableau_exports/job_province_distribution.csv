@@ -1,0 +1,161 @@
+﻿province,predicted_category,total_jobs,country
+Aceh,Manufacturing,2,Indonesia
+Bali,Admin & HR,15,Indonesia
+Bali,Design & Media,6,Indonesia
+Bali,Education,3,Indonesia
+Bali,Finance & Accounting,8,Indonesia
+Bali,Healthcare,20,Indonesia
+Bali,Hospitality & F&B,52,Indonesia
+Bali,IT & Engineering,6,Indonesia
+Bali,Manufacturing,5,Indonesia
+Bali,Marketing,9,Indonesia
+Bali,Operations & Logistics,4,Indonesia
+Bali,Other,2,Indonesia
+Bali,Sales & Business,10,Indonesia
+Banten,Admin & HR,14,Indonesia
+Banten,Customer Service,1,Indonesia
+Banten,Design & Media,2,Indonesia
+Banten,Education,5,Indonesia
+Banten,Finance & Accounting,5,Indonesia
+Banten,Healthcare,8,Indonesia
+Banten,Hospitality & F&B,12,Indonesia
+Banten,IT & Engineering,11,Indonesia
+Banten,Manufacturing,9,Indonesia
+Banten,Marketing,10,Indonesia
+Banten,Operations & Logistics,13,Indonesia
+Banten,Other,2,Indonesia
+Banten,Sales & Business,27,Indonesia
+DI Yogyakarta,Admin & HR,5,Indonesia
+DI Yogyakarta,Customer Service,2,Indonesia
+DI Yogyakarta,Education,3,Indonesia
+DI Yogyakarta,Finance & Accounting,4,Indonesia
+DI Yogyakarta,Hospitality & F&B,15,Indonesia
+DI Yogyakarta,IT & Engineering,2,Indonesia
+DI Yogyakarta,Manufacturing,6,Indonesia
+DI Yogyakarta,Marketing,4,Indonesia
+DI Yogyakarta,Operations & Logistics,2,Indonesia
+DI Yogyakarta,Other,3,Indonesia
+DI Yogyakarta,Sales & Business,12,Indonesia
+Gorontalo,Sales & Business,1,Indonesia
+Jakarta Raya,Admin & HR,44,Indonesia
+Jakarta Raya,Customer Service,11,Indonesia
+Jakarta Raya,Design & Media,8,Indonesia
+Jakarta Raya,Education,16,Indonesia
+Jakarta Raya,Finance & Accounting,44,Indonesia
+Jakarta Raya,Healthcare,22,Indonesia
+Jakarta Raya,Hospitality & F&B,49,Indonesia
+Jakarta Raya,IT & Engineering,37,Indonesia
+Jakarta Raya,Manufacturing,35,Indonesia
+Jakarta Raya,Marketing,66,Indonesia
+Jakarta Raya,Operations & Logistics,21,Indonesia
+Jakarta Raya,Other,6,Indonesia
+Jakarta Raya,Sales & Business,72,Indonesia
+Jambi,Admin & HR,1,Indonesia
+Jambi,IT & Engineering,1,Indonesia
+Jambi,Operations & Logistics,1,Indonesia
+Jambi,Sales & Business,2,Indonesia
+Jawa Barat,Admin & HR,17,Indonesia
+Jawa Barat,Customer Service,5,Indonesia
+Jawa Barat,Design & Media,1,Indonesia
+Jawa Barat,Education,17,Indonesia
+Jawa Barat,Finance & Accounting,10,Indonesia
+Jawa Barat,Healthcare,7,Indonesia
+Jawa Barat,Hospitality & F&B,22,Indonesia
+Jawa Barat,IT & Engineering,13,Indonesia
+Jawa Barat,Manufacturing,25,Indonesia
+Jawa Barat,Marketing,14,Indonesia
+Jawa Barat,Operations & Logistics,6,Indonesia
+Jawa Barat,Other,1,Indonesia
+Jawa Barat,Sales & Business,40,Indonesia
+Jawa Tengah,Admin & HR,5,Indonesia
+Jawa Tengah,Customer Service,2,Indonesia
+Jawa Tengah,Finance & Accounting,6,Indonesia
+Jawa Tengah,Healthcare,3,Indonesia
+Jawa Tengah,Hospitality & F&B,5,Indonesia
+Jawa Tengah,IT & Engineering,9,Indonesia
+Jawa Tengah,Manufacturing,8,Indonesia
+Jawa Tengah,Marketing,5,Indonesia
+Jawa Tengah,Operations & Logistics,7,Indonesia
+Jawa Tengah,Other,2,Indonesia
+Jawa Tengah,Sales & Business,26,Indonesia
+Jawa Timur,Admin & HR,10,Indonesia
+Jawa Timur,Customer Service,1,Indonesia
+Jawa Timur,Design & Media,2,Indonesia
+Jawa Timur,Education,6,Indonesia
+Jawa Timur,Finance & Accounting,7,Indonesia
+Jawa Timur,Healthcare,4,Indonesia
+Jawa Timur,Hospitality & F&B,27,Indonesia
+Jawa Timur,IT & Engineering,8,Indonesia
+Jawa Timur,Manufacturing,11,Indonesia
+Jawa Timur,Marketing,13,Indonesia
+Jawa Timur,Operations & Logistics,5,Indonesia
+Jawa Timur,Other,2,Indonesia
+Jawa Timur,Sales & Business,25,Indonesia
+Kalimantan Barat,Admin & HR,1,Indonesia
+Kalimantan Barat,Education,1,Indonesia
+Kalimantan Barat,Finance & Accounting,2,Indonesia
+Kalimantan Barat,Manufacturing,2,Indonesia
+Kalimantan Barat,Sales & Business,1,Indonesia
+Kalimantan Selatan,IT & Engineering,1,Indonesia
+Kalimantan Selatan,Sales & Business,2,Indonesia
+Kalimantan Timur,Education,1,Indonesia
+Kalimantan Timur,Finance & Accounting,3,Indonesia
+Kalimantan Timur,Healthcare,1,Indonesia
+Kalimantan Timur,IT & Engineering,1,Indonesia
+Kalimantan Timur,Manufacturing,1,Indonesia
+Kalimantan Timur,Sales & Business,3,Indonesia
+Kalimantan Utara,Education,1,Indonesia
+Kalimantan Utara,Operations & Logistics,1,Indonesia
+Kepulauan Riau,Admin & HR,2,Indonesia
+Kepulauan Riau,Education,1,Indonesia
+Kepulauan Riau,Finance & Accounting,1,Indonesia
+Kepulauan Riau,Hospitality & F&B,4,Indonesia
+Kepulauan Riau,IT & Engineering,7,Indonesia
+Kepulauan Riau,Manufacturing,3,Indonesia
+Kepulauan Riau,Sales & Business,5,Indonesia
+Lampung,Finance & Accounting,1,Indonesia
+Lampung,Manufacturing,1,Indonesia
+Lampung,Operations & Logistics,1,Indonesia
+Maluku Utara,Admin & HR,1,Indonesia
+Maluku Utara,Sales & Business,1,Indonesia
+Nusa Tenggara Barat,Finance & Accounting,1,Indonesia
+Nusa Tenggara Barat,Manufacturing,2,Indonesia
+Nusa Tenggara Barat,Sales & Business,1,Indonesia
+Papua Barat,Finance & Accounting,1,Indonesia
+Riau,Education,1,Indonesia
+Riau,Finance & Accounting,1,Indonesia
+Riau,Healthcare,1,Indonesia
+Riau,IT & Engineering,1,Indonesia
+Riau,Manufacturing,1,Indonesia
+Riau,Marketing,1,Indonesia
+Riau,Sales & Business,2,Indonesia
+Sulawesi Barat,Sales & Business,1,Indonesia
+Sulawesi Selatan,Admin & HR,1,Indonesia
+Sulawesi Selatan,Finance & Accounting,2,Indonesia
+Sulawesi Selatan,Manufacturing,2,Indonesia
+Sulawesi Selatan,Sales & Business,5,Indonesia
+Sulawesi Tengah,Admin & HR,2,Indonesia
+Sulawesi Tengah,Manufacturing,1,Indonesia
+Sulawesi Tengah,Sales & Business,1,Indonesia
+Sulawesi Tenggara,Sales & Business,1,Indonesia
+Sulawesi Utara,Education,1,Indonesia
+Sulawesi Utara,IT & Engineering,1,Indonesia
+Sulawesi Utara,Marketing,1,Indonesia
+Sulawesi Utara,Sales & Business,2,Indonesia
+Sumatera Barat,Customer Service,1,Indonesia
+Sumatera Barat,Education,1,Indonesia
+Sumatera Barat,Hospitality & F&B,1,Indonesia
+Sumatera Selatan,Admin & HR,1,Indonesia
+Sumatera Selatan,IT & Engineering,2,Indonesia
+Sumatera Selatan,Marketing,1,Indonesia
+Sumatera Selatan,Sales & Business,2,Indonesia
+Sumatera Utara,Admin & HR,5,Indonesia
+Sumatera Utara,Education,3,Indonesia
+Sumatera Utara,Finance & Accounting,4,Indonesia
+Sumatera Utara,Healthcare,3,Indonesia
+Sumatera Utara,Hospitality & F&B,2,Indonesia
+Sumatera Utara,IT & Engineering,3,Indonesia
+Sumatera Utara,Manufacturing,4,Indonesia
+Sumatera Utara,Marketing,3,Indonesia
+Sumatera Utara,Operations & Logistics,1,Indonesia
+Sumatera Utara,Sales & Business,3,Indonesia

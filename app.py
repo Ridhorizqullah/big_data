@@ -268,6 +268,21 @@ def load_data():
         st.warning(f"Memuat data sampel simulasi karena error pembacaan file: {e}")
         return generate_fallback_data()
 
+def _apply_style_map(styler, func, subset):
+    """Compatibility helper for pandas >= 2.1 (Styler.map) and older pandas (Styler.applymap)."""
+    if hasattr(styler, "map"):
+        return styler.map(func, subset=subset)
+    return styler.applymap(func, subset=subset)
+
+
+@st.cache_data(ttl=30, show_spinner=False)
+def get_services_status():
+    """Cached quick status probe for PySpark API and Supabase DB."""
+    api_ok, _ = PySparkInferenceClient(timeout=2).check_health()
+    supa_ok, _ = SupabaseService(use_service_role=False).test_connection()
+    return api_ok, supa_ok
+
+
 df_preds_all, df_metrics, df_report = load_data()
 
 # ==============================================================================
@@ -282,39 +297,44 @@ with st.sidebar:
     nav_page = st.radio(
         "🧭 Navigasi Halaman",
         [
-            "📊 Model Evaluation & Market Insights",
+            "🌐 Interactive Analytics (4 Dashboards)",
+            "📊 Evaluasi Detail & Confusion Matrix",
             "🎯 Classification (Single)",
             "📦 Batch Classification (CSV)",
             "📜 Prediction History",
-            "📉 Tableau Analytics",
         ],
         index=0,
     )
     st.markdown("---")
-    
-    st.subheader("🎛️ Filter Interaktif")
-    
-    # 1. Pilihan Model
-    selected_model = st.selectbox(
-        "Pilih Model Analisis",
-        ["Logistic Regression (Boosted L2)", "Multinomial Naive Bayes"],
-        index=0
-    )
-    
-    # 2. Filter Platform Sumber
-    available_sources = ["All"] + sorted([str(s) for s in df_preds_all["source"].dropna().unique().tolist()])
-    selected_source = st.selectbox("Platform Sumber (Portal)", available_sources, index=0)
-    
-    # 3. Filter Status Multi-Role
-    multi_role_option = st.radio("Status Multi-Role", ["All", "Single Role Only (0)", "Multi Role Only (1)"], index=0)
-    
-    # 4. Filter Kategori Aktual
+
+    selected_model = "Logistic Regression (Boosted L2)"
+    selected_source = "All"
+    multi_role_option = "All"
     all_cats = sorted(df_preds_all["category_label"].dropna().unique().tolist())
-    selected_cats = st.multiselect("Kategori Aktual (category_label)", all_cats, default=all_cats)
-    
-    st.markdown("---")
-    api_ok_sb, _ = PySparkInferenceClient().check_health()
-    supa_ok_sb, _ = SupabaseService(use_service_role=False).test_connection()
+    selected_cats = all_cats
+
+    if nav_page == "📊 Evaluasi Detail & Confusion Matrix":
+        st.subheader("🎛️ Filter Interaktif")
+
+        # 1. Pilihan Model
+        selected_model = st.selectbox(
+            "Pilih Model Analisis",
+            ["Logistic Regression (Boosted L2)", "Multinomial Naive Bayes"],
+            index=0
+        )
+
+        # 2. Filter Platform Sumber
+        available_sources = ["All"] + sorted([str(s) for s in df_preds_all["source"].dropna().unique().tolist()])
+        selected_source = st.selectbox("Platform Sumber (Portal)", available_sources, index=0)
+
+        # 3. Filter Status Multi-Role
+        multi_role_option = st.radio("Status Multi-Role", ["All", "Single Role Only (0)", "Multi Role Only (1)"], index=0)
+
+        # 4. Filter Kategori Aktual
+        selected_cats = st.multiselect("Kategori Aktual (category_label)", all_cats, default=all_cats)
+        st.markdown("---")
+
+    api_ok_sb, supa_ok_sb = get_services_status()
     st.caption(f"⚡ PySpark API: {'🟢 Ready' if api_ok_sb else '🔴 Offline'}")
     st.caption(f"🗄️ Supabase DB: {'🟢 Connected' if supa_ok_sb else '🔴 Not Configured'}")
     st.caption("🚀 Pipeline: PySpark 3.x | Hadoop HDFS | Spark MLlib")
@@ -336,7 +356,10 @@ if selected_cats:
 # ==============================================================================
 # 4. ROUTING HALAMAN BARU VS DASHBOARD EVALUASI UTAMA
 # ==============================================================================
-if nav_page == "🎯 Classification (Single)":
+if nav_page == "🌐 Interactive Analytics (4 Dashboards)":
+    render_tableau_analytics_page()
+    st.stop()
+elif nav_page == "🎯 Classification (Single)":
     render_single_classification_page(CATEGORIES)
     st.stop()
 elif nav_page == "📦 Batch Classification (CSV)":
@@ -344,9 +367,6 @@ elif nav_page == "📦 Batch Classification (CSV)":
     st.stop()
 elif nav_page == "📜 Prediction History":
     render_prediction_history_page(CATEGORIES)
-    st.stop()
-elif nav_page == "📉 Tableau Analytics":
-    render_tableau_analytics_page()
     st.stop()
 
 # ==============================================================================
@@ -484,12 +504,16 @@ with tab1:
             return "color: #F85149;"
             
     st.dataframe(
-        df_report.style.format({
-            "Precision": "{:.2%}",
-            "Recall": "{:.2%}",
-            "F1-Score": "{:.2%}",
-            "Support": "{:,}"
-        }).applymap(highlight_f1, subset=["F1-Score"]),
+        _apply_style_map(
+            df_report.style.format({
+                "Precision": "{:.2%}",
+                "Recall": "{:.2%}",
+                "F1-Score": "{:.2%}",
+                "Support": "{:,}"
+            }),
+            highlight_f1,
+            subset=["F1-Score"],
+        ),
         use_container_width=True,
         height=380
     )
@@ -731,11 +755,12 @@ with tab4:
     ] if c in df_audit.columns]
     
     st.dataframe(
-        df_audit[cols_to_show].style.applymap(
+        _apply_style_map(
+            df_audit[cols_to_show].style,
             lambda v: "background-color: #1F6FEB33; color: #58A6FF; font-weight: bold;" if v is True else (
                       "background-color: #F8514933; color: #F85149; font-weight: bold;" if v is False else ""
             ),
-            subset=["is_correct"] if "is_correct" in cols_to_show else []
+            subset=["is_correct"] if "is_correct" in cols_to_show else [],
         ),
         use_container_width=True,
         height=480

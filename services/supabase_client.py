@@ -235,3 +235,30 @@ class SupabaseService:
             return res.data or [], None
         except Exception as exc:
             return [], f"Gagal mengambil evaluasi model: {exc}"
+
+    def fetch_view_all(
+        self,
+        view_name: str,
+        page_size: int = 1000,
+        max_pages: int = 25,
+    ) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+        """Fetch all rows from a Supabase table or SQL view using pagination."""
+        if not self.is_connected:
+            return [], self.error
+        rows: List[Dict[str, Any]] = []
+        try:
+            for page in range(max_pages):
+                start = page * page_size
+                res = (
+                    self.client.table(view_name)
+                    .select("*")
+                    .range(start, start + page_size - 1)
+                    .execute()
+                )
+                batch = res.data or []
+                rows.extend(batch)
+                if len(batch) < page_size:
+                    break
+            return rows, None
+        except Exception as exc:
+            return [], f"Gagal memuat view {view_name}: {exc}"

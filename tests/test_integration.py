@@ -72,6 +72,19 @@ class TestIntegrationSuite(unittest.TestCase):
         for obj in required_objects:
             self.assertIn(obj, sql_text, f"Missing SQL object: {obj}")
 
+    def test_interactive_analytics_csv_loader_and_province_coords(self):
+        from services.interactive_analytics import PROVINCE_COORDS, load_analytics_views
+
+        data = load_analytics_views(prefer_supabase=False)
+        for view_name, df in data["views"].items():
+            self.assertFalse(df.empty, f"Expected non-empty DataFrame for {view_name}")
+
+        df_prov = data["df_province"]
+        self.assertFalse(df_prov.empty, "Expected non-empty province DataFrame")
+        self.assertTrue({"province", "predicted_category", "total_jobs", "lat", "lon"}.issubset(df_prov.columns))
+        for prov in df_prov["province"].unique():
+            self.assertIn(prov, PROVINCE_COORDS)
+
 
 if __name__ == "__main__":
     unittest.main()

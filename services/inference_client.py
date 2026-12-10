@@ -34,7 +34,7 @@ class PySparkInferenceClient:
 
     def check_health(self) -> Tuple[bool, Dict[str, Any]]:
         try:
-            resp = requests.get(f"{self.base_url}/health", timeout=5)
+            resp = requests.get(f"{self.base_url}/health", timeout=min(self.timeout, 2))
             if resp.status_code == 200:
                 data = resp.json()
                 return data.get("status") == "ready", data

@@ -22,10 +22,44 @@ CATEGORIES = [
 ]
 
 
+def seed_skills(client, args):
+    if not args.skills_csv:
+        return
+    print("4. Seeding job_skills dari", args.skills_csv)
+    existing = set()
+    page = 0
+    while True:
+        res = client.table("job_postings").select("job_id").range(page * 1000, page * 1000 + 999).execute()
+        existing.update(r["job_id"] for r in res.data)
+        if len(res.data) < 1000:
+            break
+        page += 1
+    df = pd.read_csv(args.skills_csv, usecols=["job_id", "job_requirements"], low_memory=False)
+    df = df[df["job_id"].astype(str).isin(existing)]
+    rows = []
+    for _, r in df.iterrows():
+        if pd.isna(r["job_requirements"]):
+            continue
+        for s in parse_skills_list(r["job_requirements"]):
+            rows.append({"job_id": str(r["job_id"]), "skill_name": s})
+    seen, uniq = set(), []
+    for row in rows:
+        k = (row["job_id"], row["skill_name"].lower())
+        if k not in seen:
+            seen.add(k)
+            uniq.append(row)
+    for i in range(0, len(uniq), 500):
+        client.table("job_skills").upsert(uniq[i:i + 500], on_conflict="job_id,skill_name").execute()
+    print(f"   {len(uniq)} skill rows untuk {df['job_id'].nunique()} lowongan.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Seed Supabase tables from pipeline artifacts.")
     parser.add_argument("--artifacts", default="output_job_classification", help="Directory containing CSV artifacts")
     parser.add_argument("--max-rows", type=int, default=500, help="Max test prediction rows to seed (0 for all)")
+    parser.add_argument("--skills-csv", default=None, help="CSV with job_id & job_requirements (e.g. merged_jobs_clean_v2.csv) to seed job_skills")
+    parser.add_argument("--reset", action="store_true", help="Hapus job_predictions, job_postings (+skills) & model_evaluations sebelum seed")
+    parser.add_argument("--skills-only", action="store_true", help="Only seed job_skills (skip categories/metrics/predictions)")
     args = parser.parse_args()
 
     svc = SupabaseService(use_service_role=True)
@@ -35,6 +69,14 @@ def main():
         sys.exit(1)
 
     client = svc.client
+    if args.skills_only:
+        seed_skills(client, args)
+        return
+    if args.reset:
+        print("0. Reset tabel data...")
+        client.table("job_predictions").delete().neq("job_id", "").execute()
+        client.table("job_postings").delete().neq("job_id", "").execute()
+        client.table("model_evaluations").delete().neq("version_id", 0).execute()
     print("1. Seeding job_categories (13 categories)...")
     cat_rows = [
         {"category_name": name, "model_label_index": idx, "description": f"Kategori lowongan {name}"}
@@ -86,7 +128,7 @@ def main():
     if os.path.exists(preds_path):
         df_p = pd.read_csv(preds_path, low_memory=False)
         if args.max_rows > 0:
-            df_p = df_p.head(args.max_rows)
+            df_p = df_p.sample(n=min(args.max_rows, len(df_p)), random_state=42).reset_index(drop=True)
         print(f"3. Seeding {len(df_p)} job_postings & job_predictions...")
 
         chunk_size = 200
@@ -125,6 +167,7 @@ def main():
             if preds:
                 client.table("job_predictions").insert(preds).execute()
 
+    seed_skills(client, args)
     print("Seeding selesai!")
 
 

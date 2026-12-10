@@ -1,0 +1,110 @@
+﻿predicted_category,actual_category,source,total_jobs
+Marketing,Sales & Business,glints,19
+IT & Engineering,IT & Engineering,glints,82
+Hospitality & F&B,Operations & Logistics,glints,1
+Operations & Logistics,Manufacturing,glints,9
+Operations & Logistics,Marketing,glints,2
+Finance & Accounting,Admin & HR,glints,1
+Hospitality & F&B,Hospitality & F&B,glints,197
+Hospitality & F&B,Design & Media,glints,1
+IT & Engineering,Design & Media,glints,5
+Admin & HR,Hospitality & F&B,glints,1
+Finance & Accounting,Sales & Business,glints,7
+Operations & Logistics,Sales & Business,glints,4
+Operations & Logistics,Admin & HR,glints,1
+IT & Engineering,Operations & Logistics,glints,5
+Hospitality & F&B,Customer Service,glints,2
+Healthcare,Education,glints,1
+Healthcare,Admin & HR,glints,1
+Other,IT & Engineering,glints,2
+Finance & Accounting,Manufacturing,glints,1
+Sales & Business,Customer Service,glints,6
+Customer Service,Manufacturing,glints,1
+Finance & Accounting,Marketing,glints,1
+Admin & HR,Finance & Accounting,glints,3
+Sales & Business,Admin & HR,glints,6
+Operations & Logistics,IT & Engineering,glints,4
+Marketing,Operations & Logistics,glints,2
+IT & Engineering,Manufacturing,glints,13
+Healthcare,Operations & Logistics,glints,1
+Other,Healthcare,glints,5
+Admin & HR,Manufacturing,glints,6
+IT & Engineering,Marketing,glints,3
+Sales & Business,Other,glints,3
+Admin & HR,Education,glints,3
+Design & Media,Design & Media,glints,13
+Design & Media,Marketing,glints,1
+Hospitality & F&B,Sales & Business,glints,2
+Education,Education,glints,81
+Customer Service,Marketing,glints,2
+Other,Marketing,glints,1
+Sales & Business,Finance & Accounting,glints,3
+Marketing,IT & Engineering,glints,1
+Sales & Business,Marketing,glints,10
+Design & Media,IT & Engineering,glints,4
+Manufacturing,Education,glints,1
+Admin & HR,Sales & Business,glints,5
+Healthcare,Marketing,glints,1
+Admin & HR,Operations & Logistics,glints,5
+Manufacturing,Admin & HR,glints,2
+Sales & Business,Education,glints,1
+Healthcare,Sales & Business,glints,1
+IT & Engineering,Other,glints,1
+Finance & Accounting,Other,glints,1
+Operations & Logistics,Customer Service,glints,4
+Design & Media,Hospitality & F&B,glints,1
+Finance & Accounting,Healthcare,glints,1
+Customer Service,Admin & HR,glints,1
+Marketing,Marketing,glints,116
+Customer Service,Operations & Logistics,glints,1
+Healthcare,Healthcare,glints,71
+Customer Service,Hospitality & F&B,glints,1
+Sales & Business,Healthcare,glints,2
+Manufacturing,Hospitality & F&B,glints,4
+Hospitality & F&B,Other,glints,12
+Hospitality & F&B,Marketing,glints,1
+Admin & HR,Other,glints,2
+Manufacturing,Design & Media,glints,5
+Operations & Logistics,Operations & Logistics,glints,63
+Marketing,Manufacturing,glints,6
+Healthcare,IT & Engineering,glints,1
+Hospitality & F&B,IT & Engineering,glints,1
+Finance & Accounting,Finance & Accounting,glints,104
+Admin & HR,Admin & HR,glints,100
+IT & Engineering,Customer Service,glints,1
+Manufacturing,Other,glints,5
+Customer Service,Customer Service,glints,14
+Other,Manufacturing,glints,1
+Manufacturing,Operations & Logistics,glints,7
+Customer Service,Finance & Accounting,glints,2
+IT & Engineering,Finance & Accounting,glints,2
+Other,Other,glints,3
+Marketing,Hospitality & F&B,glints,1
+Marketing,Design & Media,glints,5
+Other,Hospitality & F&B,glints,3
+Other,Operations & Logistics,glints,1
+Hospitality & F&B,Manufacturing,glints,2
+Other,Admin & HR,glints,2
+Sales & Business,Sales & Business,glints,229
+Operations & Logistics,Other,glints,2
+Manufacturing,Sales & Business,glints,1
+Other,Finance & Accounting,glints,1
+Manufacturing,IT & Engineering,glints,14
+Marketing,Customer Service,glints,2
+Manufacturing,Manufacturing,glints,106
+Customer Service,IT & Engineering,glints,3
+Admin & HR,IT & Engineering,glints,5
+Admin & HR,Design & Media,glints,2
+Sales & Business,Operations & Logistics,glints,3
+Sales & Business,Hospitality & F&B,glints,12
+Sales & Business,Manufacturing,glints,3
+Operations & Logistics,Hospitality & F&B,glints,1
+Design & Media,Manufacturing,glints,1
+Marketing,Admin & HR,glints,3
+Admin & HR,Customer Service,glints,1
+Sales & Business,IT & Engineering,glints,10
+Healthcare,Hospitality & F&B,glints,5
+Finance & Accounting,IT & Engineering,glints,2
+Customer Service,Sales & Business,glints,4
+IT & Engineering,Admin & HR,glints,4
+IT & Engineering,Sales & Business,glints,5

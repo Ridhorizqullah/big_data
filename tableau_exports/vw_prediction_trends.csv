@@ -1,0 +1,14 @@
+﻿prediction_date,predicted_category,algorithm,total_predictions,avg_confidence
+2026-12-10,Finance & Accounting,Logistic Regression,118,0.821186440677966
+2026-12-10,Operations & Logistics,Logistic Regression,90,0.792222222222222
+2026-12-10,Admin & HR,Logistic Regression,133,0.774436090225563
+2026-12-10,Marketing,Logistic Regression,155,0.793548387096773
+2026-12-10,Hospitality & F&B,Logistic Regression,219,0.71187214611872
+2026-12-10,Sales & Business,Logistic Regression,288,0.831944444444443
+2026-12-10,Healthcare,Logistic Regression,82,0.697560975609757
+2026-12-10,IT & Engineering,Logistic Regression,121,0.894214876033058
+2026-12-10,Design & Media,Logistic Regression,20,0.905
+2026-12-10,Education,Logistic Regression,81,0.707407407407408
+2026-12-10,Other,Logistic Regression,19,0.752631578947368
+2026-12-10,Customer Service,Logistic Regression,29,0.9
+2026-12-10,Manufacturing,Logistic Regression,145,0.757241379310345

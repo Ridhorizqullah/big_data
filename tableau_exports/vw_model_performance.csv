@@ -1,0 +1,3 @@
+﻿version_tag,algorithm,is_primary,dataset_split,accuracy,top2_accuracy,weighted_precision,weighted_recall,weighted_f1,training_time_sec,inference_time_sec,evaluated_at
+v2.0-pyspark-l2,Logistic Regression,True,test,0.7916,0.9011,0.784,0.7916,0.7867,32.91,0.02,2026-12-10T09:01:55.551344+00:00
+v2.0-pyspark-l2,Multinomial Naive Bayes,False,test,0.7539,0.8708,0.7539,0.7539,0.7436,0.15,0.03,2026-12-10T09:01:56.019678+00:00

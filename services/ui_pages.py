@@ -254,56 +254,6 @@ def render_prediction_history_page(categories: List[str]):
 
 
 def render_tableau_analytics_page():
-    st.markdown("## 📉 Tableau Analytics Dashboards")
-    st.markdown(
-        "Integrasi 4 dashboard analitik interaktif Tableau yang terhubung langsung ke **SQL Views Supabase PostgreSQL**."
-    )
+    from services.interactive_analytics import render_interactive_analytics_page
 
-    dashboards = {
-        "Dashboard 1: Job Market Overview": {
-            "env": "TABLEAU_DASHBOARD_MARKET_URL",
-            "views": "`vw_job_category_distribution`, `vw_job_location_distribution`",
-            "metrics": "Total lowongan, distribusi kategori, kategori terbanyak, dan sebaran lokasi.",
-        },
-        "Dashboard 2: Skills Analysis": {
-            "env": "TABLEAU_DASHBOARD_SKILLS_URL",
-            "views": "`vw_top_skills` (dari tabel ternormalisasi `job_skills`)",
-            "metrics": "Top skills keseluruhan, skills per kategori, dan perbandingan keterampilan.",
-        },
-        "Dashboard 3: Model Performance": {
-            "env": "TABLEAU_DASHBOARD_MODEL_URL",
-            "views": "`vw_model_performance`",
-            "metrics": "Accuracy, Precision, Recall, F1-score, Confusion Matrix, dan komparasi LR vs Naive Bayes.",
-        },
-        "Dashboard 4: Prediction Analytics": {
-            "env": "TABLEAU_DASHBOARD_PREDICTION_URL",
-            "views": "`vw_prediction_summary`, `vw_prediction_trends`",
-            "metrics": "Total prediksi, distribusi hasil prediksi, riwayat klasifikasi, dan tren waktu.",
-        },
-    }
-
-    selected_dash = st.radio("Pilih Dashboard Tableau:", list(dashboards.keys()), horizontal=True)
-    info = dashboards[selected_dash]
-
-    st.caption(f"**Sumber SQL Views:** {info['views']} | **Cakupan:** {info['metrics']}")
-
-    configured_url = _get_secret(info["env"], "")
-    custom_url = st.text_input(
-        "URL Embed Tableau (Tableau Public / Tableau Cloud Share Link):",
-        value=configured_url,
-        placeholder="https://public.tableau.com/views/...",
-    )
-
-    if custom_url.strip():
-        embed_url = custom_url.strip()
-        if "public.tableau.com" in embed_url and ":showVizHome" not in embed_url:
-            sep = "&" if "?" in embed_url else "?"
-            embed_url = f"{embed_url}{sep}:showVizHome=no&:embed=true"
-
-        components.iframe(embed_url, height=760, scrolling=True)
-    else:
-        st.info(
-            f"URL embed untuk **{selected_dash}** belum dikonfigurasi (`{info['env']}`). "
-            "Publikasikan workbook Tableau ke Tableau Public atau Tableau Cloud (dengan Connected Apps / autentikasi yang sesuai), "
-            "lalu tempelkan URL embed di kolom di atas atau di `.streamlit/secrets.toml`."
-        )
+    render_interactive_analytics_page()
