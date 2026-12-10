@@ -1,0 +1,14 @@
+Kategori,Support,Precision,Recall,F1-Score
+Admin & HR,1386,0.8001,0.8319,0.8157
+Customer Service,371,0.5912,0.5418,0.5654
+Design & Media,478,0.7372,0.6046,0.6644
+Education,808,0.9444,0.9245,0.9343
+Finance & Accounting,1417,0.8727,0.8998,0.886
+Healthcare,818,0.8385,0.901,0.8686
+Hospitality & F&B,2469,0.887,0.906,0.8964
+IT & Engineering,1358,0.6324,0.6524,0.6423
+Manufacturing,1678,0.7105,0.702,0.7062
+Marketing,1586,0.7903,0.8386,0.8137
+Operations & Logistics,1040,0.7109,0.6856,0.698
+Other,445,0.3009,0.1528,0.2027
+Sales & Business,3028,0.8263,0.8418,0.834

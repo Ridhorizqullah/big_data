@@ -1,0 +1,941 @@
+category_label,predicted_category,count,run_id
+Finance & Accounting,Marketing,15,title__lr
+Finance & Accounting,Hospitality & F&B,2,title__lr
+Finance & Accounting,Other,1,title__lr
+Finance & Accounting,Customer Service,3,title__lr
+Finance & Accounting,Operations & Logistics,47,title__lr
+Finance & Accounting,Admin & HR,14,title__lr
+Finance & Accounting,Finance & Accounting,1023,title__lr
+Finance & Accounting,Sales & Business,59,title__lr
+Finance & Accounting,IT & Engineering,26,title__lr
+IT & Engineering,Marketing,45,title__lr
+IT & Engineering,Finance & Accounting,19,title__lr
+Marketing,Customer Service,10,title__lr
+Marketing,Healthcare,1,title__lr
+Marketing,Hospitality & F&B,3,title__lr
+Healthcare,Operations & Logistics,7,title__lr
+IT & Engineering,Operations & Logistics,106,title__lr
+Healthcare,IT & Engineering,55,title__lr
+IT & Engineering,Hospitality & F&B,55,title__lr
+Healthcare,Other,7,title__lr
+Healthcare,Admin & HR,8,title__lr
+IT & Engineering,IT & Engineering,1377,title__lr
+IT & Engineering,Design & Media,14,title__lr
+Healthcare,Sales & Business,20,title__lr
+Healthcare,Manufacturing,1,title__lr
+IT & Engineering,Education,7,title__lr
+Marketing,IT & Engineering,37,title__lr
+Marketing,Sales & Business,106,title__lr
+Marketing,Operations & Logistics,17,title__lr
+Healthcare,Education,6,title__lr
+Healthcare,Marketing,1,title__lr
+IT & Engineering,Sales & Business,319,title__lr
+IT & Engineering,Customer Service,11,title__lr
+Marketing,Marketing,1274,title__lr
+Marketing,Design & Media,31,title__lr
+Healthcare,Healthcare,499,title__lr
+Healthcare,Finance & Accounting,3,title__lr
+Healthcare,Hospitality & F&B,2,title__lr
+IT & Engineering,Manufacturing,54,title__lr
+IT & Engineering,Admin & HR,52,title__lr
+IT & Engineering,Healthcare,15,title__lr
+IT & Engineering,Other,17,title__lr
+Marketing,Finance & Accounting,11,title__lr
+Marketing,Admin & HR,16,title__lr
+Marketing,Other,1,title__lr
+Admin & HR,Admin & HR,915,title__lr
+Manufacturing,Marketing,1,title__lr
+Manufacturing,Design & Media,2,title__lr
+Manufacturing,Education,1,title__lr
+Other,Hospitality & F&B,31,title__lr
+Other,Finance & Accounting,8,title__lr
+Sales & Business,Sales & Business,1998,title__lr
+Sales & Business,Operations & Logistics,16,title__lr
+Admin & HR,Marketing,18,title__lr
+Customer Service,Operations & Logistics,64,title__lr
+Customer Service,Manufacturing,2,title__lr
+Manufacturing,Manufacturing,299,title__lr
+Manufacturing,Sales & Business,22,title__lr
+Other,IT & Engineering,140,title__lr
+Other,Admin & HR,18,title__lr
+Sales & Business,Admin & HR,28,title__lr
+Sales & Business,Other,6,title__lr
+Admin & HR,IT & Engineering,67,title__lr
+Admin & HR,Sales & Business,56,title__lr
+Admin & HR,Finance & Accounting,24,title__lr
+Manufacturing,Healthcare,5,title__lr
+Other,Marketing,8,title__lr
+Other,Operations & Logistics,21,title__lr
+Other,Customer Service,4,title__lr
+Sales & Business,Customer Service,13,title__lr
+Admin & HR,Education,21,title__lr
+Customer Service,Marketing,22,title__lr
+Customer Service,Admin & HR,13,title__lr
+Manufacturing,Operations & Logistics,60,title__lr
+Manufacturing,Finance & Accounting,2,title__lr
+Sales & Business,Hospitality & F&B,10,title__lr
+Sales & Business,Design & Media,1,title__lr
+Admin & HR,Healthcare,4,title__lr
+Admin & HR,Other,1,title__lr
+Customer Service,Finance & Accounting,16,title__lr
+Other,Healthcare,11,title__lr
+Sales & Business,Finance & Accounting,24,title__lr
+Sales & Business,Education,1,title__lr
+Admin & HR,Hospitality & F&B,1,title__lr
+Admin & HR,Design & Media,5,title__lr
+Manufacturing,Other,3,title__lr
+Other,Other,43,title__lr
+Other,Design & Media,1,title__lr
+Other,Education,2,title__lr
+Sales & Business,Healthcare,7,title__lr
+Sales & Business,Manufacturing,4,title__lr
+Customer Service,Customer Service,194,title__lr
+Customer Service,Hospitality & F&B,3,title__lr
+Customer Service,Sales & Business,34,title__lr
+Other,Manufacturing,2,title__lr
+Sales & Business,IT & Engineering,173,title__lr
+Sales & Business,Marketing,71,title__lr
+Admin & HR,Operations & Logistics,42,title__lr
+Admin & HR,Customer Service,10,title__lr
+Customer Service,IT & Engineering,39,title__lr
+Customer Service,Healthcare,3,title__lr
+Manufacturing,IT & Engineering,138,title__lr
+Manufacturing,Customer Service,2,title__lr
+Manufacturing,Admin & HR,5,title__lr
+Manufacturing,Hospitality & F&B,18,title__lr
+Other,Sales & Business,84,title__lr
+Design & Media,Marketing,28,title__lr
+Design & Media,Admin & HR,10,title__lr
+Design & Media,Design & Media,143,title__lr
+Design & Media,Education,2,title__lr
+Design & Media,Sales & Business,10,title__lr
+Design & Media,Customer Service,1,title__lr
+Design & Media,IT & Engineering,106,title__lr
+Design & Media,Operations & Logistics,14,title__lr
+Design & Media,Manufacturing,7,title__lr
+Design & Media,Finance & Accounting,6,title__lr
+Design & Media,Hospitality & F&B,2,title__lr
+Hospitality & F&B,Design & Media,6,title__lr
+Hospitality & F&B,Hospitality & F&B,568,title__lr
+Hospitality & F&B,Finance & Accounting,2,title__lr
+Hospitality & F&B,Manufacturing,4,title__lr
+Hospitality & F&B,Customer Service,2,title__lr
+Operations & Logistics,Admin & HR,29,title__lr
+Operations & Logistics,Manufacturing,44,title__lr
+Operations & Logistics,Hospitality & F&B,7,title__lr
+Operations & Logistics,Customer Service,7,title__lr
+Operations & Logistics,Healthcare,4,title__lr
+Hospitality & F&B,IT & Engineering,150,title__lr
+Operations & Logistics,Marketing,23,title__lr
+Operations & Logistics,Finance & Accounting,14,title__lr
+Operations & Logistics,Design & Media,1,title__lr
+Hospitality & F&B,Other,5,title__lr
+Hospitality & F&B,Healthcare,6,title__lr
+Hospitality & F&B,Operations & Logistics,12,title__lr
+Hospitality & F&B,Sales & Business,45,title__lr
+Hospitality & F&B,Marketing,1,title__lr
+Operations & Logistics,Sales & Business,52,title__lr
+Operations & Logistics,Education,2,title__lr
+Hospitality & F&B,Admin & HR,5,title__lr
+Operations & Logistics,Operations & Logistics,1039,title__lr
+Operations & Logistics,IT & Engineering,128,title__lr
+Operations & Logistics,Other,7,title__lr
+Education,Sales & Business,21,title__lr
+Education,Operations & Logistics,3,title__lr
+Education,Marketing,3,title__lr
+Education,Admin & HR,15,title__lr
+Education,Healthcare,5,title__lr
+Education,Hospitality & F&B,1,title__lr
+Education,Education,529,title__lr
+Education,Other,1,title__lr
+Education,IT & Engineering,12,title__lr
+Finance & Accounting,Marketing,17,title__nb
+Finance & Accounting,Other,7,title__nb
+Finance & Accounting,Hospitality & F&B,3,title__nb
+Finance & Accounting,Customer Service,21,title__nb
+Finance & Accounting,Admin & HR,39,title__nb
+Finance & Accounting,Operations & Logistics,45,title__nb
+Finance & Accounting,Education,2,title__nb
+Finance & Accounting,Finance & Accounting,1008,title__nb
+Finance & Accounting,Sales & Business,39,title__nb
+Finance & Accounting,IT & Engineering,9,title__nb
+IT & Engineering,Marketing,34,title__nb
+IT & Engineering,Finance & Accounting,34,title__nb
+Marketing,Customer Service,35,title__nb
+Marketing,Healthcare,5,title__nb
+Marketing,Manufacturing,1,title__nb
+Marketing,Hospitality & F&B,4,title__nb
+Healthcare,Operations & Logistics,7,title__nb
+IT & Engineering,Operations & Logistics,121,title__nb
+Healthcare,IT & Engineering,7,title__nb
+IT & Engineering,Hospitality & F&B,240,title__nb
+Healthcare,Admin & HR,11,title__nb
+Healthcare,Other,15,title__nb
+Healthcare,Customer Service,6,title__nb
+IT & Engineering,IT & Engineering,804,title__nb
+IT & Engineering,Design & Media,113,title__nb
+Healthcare,Sales & Business,12,title__nb
+Healthcare,Manufacturing,1,title__nb
+IT & Engineering,Education,10,title__nb
+Marketing,Sales & Business,117,title__nb
+Marketing,IT & Engineering,23,title__nb
+Marketing,Operations & Logistics,19,title__nb
+Healthcare,Education,6,title__nb
+Healthcare,Marketing,1,title__nb
+IT & Engineering,Sales & Business,301,title__nb
+IT & Engineering,Customer Service,48,title__nb
+Marketing,Marketing,1132,title__nb
+Marketing,Design & Media,110,title__nb
+Healthcare,Healthcare,538,title__nb
+Healthcare,Hospitality & F&B,3,title__nb
+Healthcare,Finance & Accounting,2,title__nb
+IT & Engineering,Manufacturing,173,title__nb
+IT & Engineering,Other,93,title__nb
+IT & Engineering,Healthcare,38,title__nb
+IT & Engineering,Admin & HR,82,title__nb
+Marketing,Admin & HR,20,title__nb
+Marketing,Finance & Accounting,22,title__nb
+Marketing,Education,5,title__nb
+Marketing,Other,14,title__nb
+Admin & HR,Admin & HR,860,title__nb
+Manufacturing,Design & Media,10,title__nb
+Manufacturing,Marketing,2,title__nb
+Manufacturing,Education,1,title__nb
+Other,Hospitality & F&B,52,title__nb
+Other,Finance & Accounting,12,title__nb
+Sales & Business,Sales & Business,1651,title__nb
+Sales & Business,Operations & Logistics,42,title__nb
+Admin & HR,Marketing,26,title__nb
+Customer Service,Operations & Logistics,28,title__nb
+Customer Service,Manufacturing,3,title__nb
+Manufacturing,Manufacturing,373,title__nb
+Manufacturing,Sales & Business,7,title__nb
+Other,IT & Engineering,64,title__nb
+Other,Admin & HR,20,title__nb
+Sales & Business,Admin & HR,87,title__nb
+Sales & Business,Other,102,title__nb
+Admin & HR,IT & Engineering,34,title__nb
+Admin & HR,Sales & Business,32,title__nb
+Admin & HR,Finance & Accounting,31,title__nb
+Manufacturing,Healthcare,8,title__nb
+Other,Marketing,5,title__nb
+Other,Operations & Logistics,21,title__nb
+Other,Customer Service,6,title__nb
+Sales & Business,Customer Service,58,title__nb
+Admin & HR,Education,23,title__nb
+Customer Service,Marketing,21,title__nb
+Customer Service,Admin & HR,15,title__nb
+Customer Service,Design & Media,4,title__nb
+Manufacturing,Operations & Logistics,52,title__nb
+Manufacturing,Finance & Accounting,2,title__nb
+Sales & Business,Hospitality & F&B,55,title__nb
+Sales & Business,Design & Media,10,title__nb
+Admin & HR,Healthcare,14,title__nb
+Admin & HR,Other,20,title__nb
+Customer Service,Finance & Accounting,13,title__nb
+Other,Healthcare,17,title__nb
+Sales & Business,Finance & Accounting,50,title__nb
+Sales & Business,Education,8,title__nb
+Admin & HR,Manufacturing,3,title__nb
+Admin & HR,Hospitality & F&B,11,title__nb
+Admin & HR,Design & Media,4,title__nb
+Customer Service,Education,1,title__nb
+Manufacturing,Other,18,title__nb
+Other,Other,108,title__nb
+Other,Design & Media,4,title__nb
+Other,Education,3,title__nb
+Sales & Business,Healthcare,21,title__nb
+Sales & Business,Manufacturing,19,title__nb
+Customer Service,Customer Service,268,title__nb
+Customer Service,Hospitality & F&B,5,title__nb
+Customer Service,Other,2,title__nb
+Customer Service,Sales & Business,17,title__nb
+Other,Manufacturing,11,title__nb
+Sales & Business,IT & Engineering,133,title__nb
+Sales & Business,Marketing,116,title__nb
+Admin & HR,Customer Service,44,title__nb
+Admin & HR,Operations & Logistics,62,title__nb
+Customer Service,Healthcare,6,title__nb
+Customer Service,IT & Engineering,7,title__nb
+Manufacturing,IT & Engineering,48,title__nb
+Manufacturing,Customer Service,6,title__nb
+Manufacturing,Admin & HR,11,title__nb
+Manufacturing,Hospitality & F&B,20,title__nb
+Other,Sales & Business,50,title__nb
+Design & Media,Marketing,22,title__nb
+Design & Media,Admin & HR,3,title__nb
+Design & Media,Design & Media,212,title__nb
+Design & Media,Education,1,title__nb
+Design & Media,Sales & Business,4,title__nb
+Design & Media,Other,2,title__nb
+Design & Media,Customer Service,4,title__nb
+Design & Media,Manufacturing,29,title__nb
+Design & Media,Operations & Logistics,12,title__nb
+Design & Media,Healthcare,2,title__nb
+Design & Media,IT & Engineering,30,title__nb
+Design & Media,Finance & Accounting,4,title__nb
+Design & Media,Hospitality & F&B,4,title__nb
+Hospitality & F&B,Design & Media,7,title__nb
+Hospitality & F&B,Hospitality & F&B,660,title__nb
+Hospitality & F&B,Finance & Accounting,3,title__nb
+Hospitality & F&B,Manufacturing,8,title__nb
+Hospitality & F&B,Customer Service,5,title__nb
+Operations & Logistics,Manufacturing,92,title__nb
+Operations & Logistics,Customer Service,39,title__nb
+Operations & Logistics,Admin & HR,48,title__nb
+Operations & Logistics,Hospitality & F&B,14,title__nb
+Operations & Logistics,Healthcare,3,title__nb
+Hospitality & F&B,IT & Engineering,52,title__nb
+Operations & Logistics,Finance & Accounting,31,title__nb
+Operations & Logistics,Marketing,19,title__nb
+Operations & Logistics,Design & Media,6,title__nb
+Hospitality & F&B,Other,37,title__nb
+Hospitality & F&B,Healthcare,5,title__nb
+Hospitality & F&B,Sales & Business,17,title__nb
+Hospitality & F&B,Operations & Logistics,7,title__nb
+Operations & Logistics,Sales & Business,45,title__nb
+Operations & Logistics,Education,4,title__nb
+Hospitality & F&B,Admin & HR,5,title__nb
+Operations & Logistics,Operations & Logistics,968,title__nb
+Operations & Logistics,Other,34,title__nb
+Operations & Logistics,IT & Engineering,54,title__nb
+Education,Customer Service,2,title__nb
+Education,Sales & Business,15,title__nb
+Education,Design & Media,3,title__nb
+Education,Marketing,1,title__nb
+Education,Operations & Logistics,1,title__nb
+Education,Admin & HR,18,title__nb
+Education,Healthcare,8,title__nb
+Education,Manufacturing,1,title__nb
+Education,Hospitality & F&B,2,title__nb
+Education,Education,531,title__nb
+Education,Other,3,title__nb
+Education,IT & Engineering,5,title__nb
+Finance & Accounting,Marketing,12,text__lr
+Finance & Accounting,Hospitality & F&B,1,text__lr
+Finance & Accounting,Customer Service,2,text__lr
+Finance & Accounting,Operations & Logistics,33,text__lr
+Finance & Accounting,Admin & HR,33,text__lr
+Finance & Accounting,Education,1,text__lr
+Finance & Accounting,Finance & Accounting,893,text__lr
+Finance & Accounting,Sales & Business,71,text__lr
+Finance & Accounting,Healthcare,1,text__lr
+Finance & Accounting,IT & Engineering,143,text__lr
+IT & Engineering,Finance & Accounting,15,text__lr
+IT & Engineering,Marketing,18,text__lr
+Marketing,Customer Service,2,text__lr
+Marketing,Healthcare,1,text__lr
+Marketing,Manufacturing,2,text__lr
+Healthcare,Operations & Logistics,7,text__lr
+IT & Engineering,Operations & Logistics,52,text__lr
+Healthcare,IT & Engineering,113,text__lr
+IT & Engineering,Hospitality & F&B,61,text__lr
+Healthcare,Other,5,text__lr
+Healthcare,Admin & HR,6,text__lr
+IT & Engineering,IT & Engineering,1598,text__lr
+IT & Engineering,Design & Media,25,text__lr
+Healthcare,Sales & Business,21,text__lr
+IT & Engineering,Education,5,text__lr
+Marketing,IT & Engineering,233,text__lr
+Marketing,Sales & Business,134,text__lr
+Marketing,Operations & Logistics,10,text__lr
+Healthcare,Education,2,text__lr
+IT & Engineering,Sales & Business,194,text__lr
+IT & Engineering,Customer Service,4,text__lr
+Marketing,Marketing,1081,text__lr
+Marketing,Design & Media,12,text__lr
+Healthcare,Healthcare,451,text__lr
+Healthcare,Hospitality & F&B,2,text__lr
+Healthcare,Finance & Accounting,2,text__lr
+IT & Engineering,Other,14,text__lr
+IT & Engineering,Admin & HR,41,text__lr
+IT & Engineering,Manufacturing,54,text__lr
+IT & Engineering,Healthcare,10,text__lr
+Marketing,Admin & HR,21,text__lr
+Marketing,Finance & Accounting,8,text__lr
+Marketing,Other,2,text__lr
+Marketing,Education,1,text__lr
+Admin & HR,Admin & HR,817,text__lr
+Manufacturing,Design & Media,7,text__lr
+Manufacturing,Marketing,5,text__lr
+Other,Hospitality & F&B,41,text__lr
+Other,Finance & Accounting,6,text__lr
+Sales & Business,Sales & Business,1920,text__lr
+Sales & Business,Operations & Logistics,26,text__lr
+Admin & HR,Marketing,13,text__lr
+Customer Service,Operations & Logistics,33,text__lr
+Customer Service,Manufacturing,2,text__lr
+Manufacturing,Manufacturing,305,text__lr
+Manufacturing,Sales & Business,15,text__lr
+Other,IT & Engineering,173,text__lr
+Other,Admin & HR,12,text__lr
+Sales & Business,Admin & HR,33,text__lr
+Sales & Business,Other,10,text__lr
+Admin & HR,Finance & Accounting,17,text__lr
+Admin & HR,IT & Engineering,215,text__lr
+Admin & HR,Sales & Business,48,text__lr
+Manufacturing,Healthcare,3,text__lr
+Other,Operations & Logistics,17,text__lr
+Other,Marketing,4,text__lr
+Sales & Business,Customer Service,4,text__lr
+Admin & HR,Education,14,text__lr
+Customer Service,Marketing,23,text__lr
+Customer Service,Admin & HR,16,text__lr
+Customer Service,Design & Media,1,text__lr
+Manufacturing,Operations & Logistics,50,text__lr
+Manufacturing,Finance & Accounting,1,text__lr
+Sales & Business,Hospitality & F&B,16,text__lr
+Sales & Business,Design & Media,2,text__lr
+Admin & HR,Healthcare,2,text__lr
+Admin & HR,Other,1,text__lr
+Customer Service,Finance & Accounting,8,text__lr
+Other,Healthcare,9,text__lr
+Sales & Business,Finance & Accounting,15,text__lr
+Sales & Business,Education,3,text__lr
+Admin & HR,Hospitality & F&B,2,text__lr
+Admin & HR,Manufacturing,1,text__lr
+Customer Service,Education,3,text__lr
+Manufacturing,Other,3,text__lr
+Other,Other,46,text__lr
+Other,Design & Media,1,text__lr
+Sales & Business,Manufacturing,7,text__lr
+Sales & Business,Healthcare,5,text__lr
+Customer Service,Customer Service,155,text__lr
+Customer Service,Sales & Business,56,text__lr
+Customer Service,Other,2,text__lr
+Customer Service,Hospitality & F&B,3,text__lr
+Other,Manufacturing,2,text__lr
+Sales & Business,IT & Engineering,271,text__lr
+Sales & Business,Marketing,40,text__lr
+Admin & HR,Customer Service,6,text__lr
+Admin & HR,Operations & Logistics,28,text__lr
+Customer Service,IT & Engineering,87,text__lr
+Customer Service,Healthcare,1,text__lr
+Manufacturing,IT & Engineering,154,text__lr
+Manufacturing,Customer Service,2,text__lr
+Manufacturing,Admin & HR,4,text__lr
+Manufacturing,Hospitality & F&B,9,text__lr
+Other,Sales & Business,62,text__lr
+Design & Media,Marketing,72,text__lr
+Design & Media,Design & Media,98,text__lr
+Design & Media,Education,1,text__lr
+Design & Media,Sales & Business,6,text__lr
+Design & Media,Customer Service,1,text__lr
+Design & Media,IT & Engineering,111,text__lr
+Design & Media,Operations & Logistics,9,text__lr
+Design & Media,Manufacturing,16,text__lr
+Design & Media,Healthcare,1,text__lr
+Design & Media,Finance & Accounting,5,text__lr
+Design & Media,Hospitality & F&B,9,text__lr
+Hospitality & F&B,Design & Media,3,text__lr
+Hospitality & F&B,Manufacturing,4,text__lr
+Hospitality & F&B,Hospitality & F&B,570,text__lr
+Hospitality & F&B,Finance & Accounting,1,text__lr
+Hospitality & F&B,Education,1,text__lr
+Hospitality & F&B,Customer Service,2,text__lr
+Operations & Logistics,Hospitality & F&B,6,text__lr
+Operations & Logistics,Admin & HR,36,text__lr
+Operations & Logistics,Customer Service,10,text__lr
+Operations & Logistics,Manufacturing,17,text__lr
+Operations & Logistics,Healthcare,2,text__lr
+Hospitality & F&B,IT & Engineering,178,text__lr
+Operations & Logistics,Marketing,23,text__lr
+Operations & Logistics,Finance & Accounting,11,text__lr
+Operations & Logistics,Design & Media,3,text__lr
+Hospitality & F&B,Other,11,text__lr
+Hospitality & F&B,Healthcare,3,text__lr
+Hospitality & F&B,Operations & Logistics,8,text__lr
+Hospitality & F&B,Sales & Business,21,text__lr
+Hospitality & F&B,Marketing,1,text__lr
+Operations & Logistics,Sales & Business,57,text__lr
+Hospitality & F&B,Admin & HR,3,text__lr
+Operations & Logistics,Operations & Logistics,904,text__lr
+Operations & Logistics,IT & Engineering,280,text__lr
+Operations & Logistics,Other,8,text__lr
+Education,Sales & Business,18,text__lr
+Education,Marketing,4,text__lr
+Education,Customer Service,1,text__lr
+Education,Operations & Logistics,1,text__lr
+Education,Admin & HR,9,text__lr
+Education,Healthcare,4,text__lr
+Education,Education,488,text__lr
+Education,Other,1,text__lr
+Education,IT & Engineering,63,text__lr
+Education,Finance & Accounting,1,text__lr
+Finance & Accounting,Marketing,10,text__nb
+Finance & Accounting,Other,9,text__nb
+Finance & Accounting,Hospitality & F&B,4,text__nb
+Finance & Accounting,Customer Service,20,text__nb
+Finance & Accounting,Admin & HR,42,text__nb
+Finance & Accounting,Operations & Logistics,52,text__nb
+Finance & Accounting,Education,1,text__nb
+Finance & Accounting,Finance & Accounting,969,text__nb
+Finance & Accounting,Design & Media,1,text__nb
+Finance & Accounting,Sales & Business,62,text__nb
+Finance & Accounting,Healthcare,1,text__nb
+Finance & Accounting,IT & Engineering,19,text__nb
+IT & Engineering,Finance & Accounting,28,text__nb
+IT & Engineering,Marketing,34,text__nb
+Marketing,Customer Service,40,text__nb
+Marketing,Healthcare,7,text__nb
+Marketing,Manufacturing,1,text__nb
+Marketing,Hospitality & F&B,3,text__nb
+Healthcare,Operations & Logistics,4,text__nb
+IT & Engineering,Operations & Logistics,83,text__nb
+Healthcare,IT & Engineering,16,text__nb
+IT & Engineering,Hospitality & F&B,268,text__nb
+Healthcare,Admin & HR,10,text__nb
+Healthcare,Other,13,text__nb
+Healthcare,Customer Service,4,text__nb
+IT & Engineering,IT & Engineering,751,text__nb
+IT & Engineering,Design & Media,111,text__nb
+Healthcare,Sales & Business,14,text__nb
+IT & Engineering,Education,14,text__nb
+Marketing,Sales & Business,225,text__nb
+Marketing,IT & Engineering,15,text__nb
+Marketing,Operations & Logistics,22,text__nb
+Healthcare,Education,9,text__nb
+Healthcare,Marketing,1,text__nb
+IT & Engineering,Sales & Business,300,text__nb
+IT & Engineering,Customer Service,49,text__nb
+Marketing,Marketing,956,text__nb
+Marketing,Design & Media,144,text__nb
+Healthcare,Healthcare,534,text__nb
+Healthcare,Finance & Accounting,2,text__nb
+Healthcare,Hospitality & F&B,2,text__nb
+IT & Engineering,Manufacturing,216,text__nb
+IT & Engineering,Other,116,text__nb
+IT & Engineering,Healthcare,39,text__nb
+IT & Engineering,Admin & HR,82,text__nb
+Marketing,Admin & HR,32,text__nb
+Marketing,Finance & Accounting,47,text__nb
+Marketing,Education,7,text__nb
+Marketing,Other,8,text__nb
+Admin & HR,Admin & HR,839,text__nb
+Manufacturing,Design & Media,9,text__nb
+Manufacturing,Marketing,1,text__nb
+Other,Hospitality & F&B,68,text__nb
+Other,Finance & Accounting,10,text__nb
+Sales & Business,Sales & Business,1723,text__nb
+Sales & Business,Operations & Logistics,57,text__nb
+Admin & HR,Marketing,24,text__nb
+Customer Service,Manufacturing,4,text__nb
+Customer Service,Operations & Logistics,15,text__nb
+Manufacturing,Manufacturing,370,text__nb
+Manufacturing,Sales & Business,7,text__nb
+Other,IT & Engineering,48,text__nb
+Other,Admin & HR,29,text__nb
+Sales & Business,Other,167,text__nb
+Sales & Business,Admin & HR,55,text__nb
+Admin & HR,IT & Engineering,37,text__nb
+Admin & HR,Sales & Business,41,text__nb
+Admin & HR,Finance & Accounting,31,text__nb
+Manufacturing,Healthcare,1,text__nb
+Other,Marketing,5,text__nb
+Other,Operations & Logistics,16,text__nb
+Other,Customer Service,5,text__nb
+Sales & Business,Customer Service,79,text__nb
+Admin & HR,Education,30,text__nb
+Customer Service,Marketing,32,text__nb
+Customer Service,Admin & HR,16,text__nb
+Customer Service,Design & Media,3,text__nb
+Manufacturing,Operations & Logistics,57,text__nb
+Manufacturing,Finance & Accounting,7,text__nb
+Sales & Business,Hospitality & F&B,34,text__nb
+Sales & Business,Design & Media,10,text__nb
+Admin & HR,Other,18,text__nb
+Admin & HR,Healthcare,16,text__nb
+Customer Service,Finance & Accounting,14,text__nb
+Other,Healthcare,14,text__nb
+Sales & Business,Finance & Accounting,28,text__nb
+Sales & Business,Education,24,text__nb
+Admin & HR,Manufacturing,5,text__nb
+Admin & HR,Hospitality & F&B,8,text__nb
+Admin & HR,Design & Media,4,text__nb
+Customer Service,Education,5,text__nb
+Manufacturing,Other,14,text__nb
+Other,Other,117,text__nb
+Other,Design & Media,6,text__nb
+Other,Education,5,text__nb
+Sales & Business,Manufacturing,38,text__nb
+Sales & Business,Healthcare,27,text__nb
+Customer Service,Customer Service,227,text__nb
+Customer Service,Hospitality & F&B,8,text__nb
+Customer Service,Other,8,text__nb
+Customer Service,Sales & Business,38,text__nb
+Other,Manufacturing,13,text__nb
+Sales & Business,IT & Engineering,70,text__nb
+Sales & Business,Marketing,40,text__nb
+Admin & HR,Customer Service,52,text__nb
+Admin & HR,Operations & Logistics,59,text__nb
+Customer Service,IT & Engineering,10,text__nb
+Customer Service,Healthcare,10,text__nb
+Manufacturing,IT & Engineering,50,text__nb
+Manufacturing,Customer Service,6,text__nb
+Manufacturing,Admin & HR,10,text__nb
+Manufacturing,Hospitality & F&B,26,text__nb
+Other,Sales & Business,37,text__nb
+Design & Media,Marketing,57,text__nb
+Design & Media,Admin & HR,2,text__nb
+Design & Media,Design & Media,164,text__nb
+Design & Media,Education,2,text__nb
+Design & Media,Sales & Business,3,text__nb
+Design & Media,Other,3,text__nb
+Design & Media,Customer Service,3,text__nb
+Design & Media,Manufacturing,45,text__nb
+Design & Media,IT & Engineering,25,text__nb
+Design & Media,Operations & Logistics,7,text__nb
+Design & Media,Healthcare,1,text__nb
+Design & Media,Finance & Accounting,4,text__nb
+Design & Media,Hospitality & F&B,13,text__nb
+Hospitality & F&B,Design & Media,4,text__nb
+Hospitality & F&B,Manufacturing,7,text__nb
+Hospitality & F&B,Hospitality & F&B,654,text__nb
+Hospitality & F&B,Finance & Accounting,2,text__nb
+Hospitality & F&B,Customer Service,6,text__nb
+Hospitality & F&B,Education,3,text__nb
+Operations & Logistics,Manufacturing,115,text__nb
+Operations & Logistics,Customer Service,28,text__nb
+Operations & Logistics,Hospitality & F&B,25,text__nb
+Operations & Logistics,Admin & HR,49,text__nb
+Operations & Logistics,Healthcare,3,text__nb
+Hospitality & F&B,IT & Engineering,51,text__nb
+Operations & Logistics,Finance & Accounting,14,text__nb
+Operations & Logistics,Marketing,26,text__nb
+Operations & Logistics,Design & Media,9,text__nb
+Hospitality & F&B,Other,48,text__nb
+Hospitality & F&B,Healthcare,6,text__nb
+Hospitality & F&B,Operations & Logistics,8,text__nb
+Hospitality & F&B,Sales & Business,9,text__nb
+Hospitality & F&B,Marketing,1,text__nb
+Operations & Logistics,Sales & Business,47,text__nb
+Operations & Logistics,Education,3,text__nb
+Hospitality & F&B,Admin & HR,7,text__nb
+Operations & Logistics,Operations & Logistics,927,text__nb
+Operations & Logistics,Other,34,text__nb
+Operations & Logistics,IT & Engineering,77,text__nb
+Education,Sales & Business,9,text__nb
+Education,Customer Service,2,text__nb
+Education,Marketing,3,text__nb
+Education,Operations & Logistics,1,text__nb
+Education,Admin & HR,15,text__nb
+Education,Healthcare,6,text__nb
+Education,Hospitality & F&B,1,text__nb
+Education,Education,548,text__nb
+Education,Other,1,text__nb
+Education,IT & Engineering,3,text__nb
+Education,Finance & Accounting,1,text__nb
+Finance & Accounting,Marketing,16,all__lr
+Finance & Accounting,Hospitality & F&B,3,all__lr
+Finance & Accounting,Other,1,all__lr
+Finance & Accounting,Customer Service,5,all__lr
+Finance & Accounting,Operations & Logistics,41,all__lr
+Finance & Accounting,Admin & HR,36,all__lr
+Finance & Accounting,Education,1,all__lr
+Finance & Accounting,Finance & Accounting,874,all__lr
+Finance & Accounting,Sales & Business,80,all__lr
+Finance & Accounting,Healthcare,2,all__lr
+Finance & Accounting,IT & Engineering,131,all__lr
+IT & Engineering,Marketing,18,all__lr
+IT & Engineering,Finance & Accounting,16,all__lr
+Marketing,Customer Service,3,all__lr
+Marketing,Healthcare,1,all__lr
+Marketing,Hospitality & F&B,2,all__lr
+Marketing,Manufacturing,2,all__lr
+Healthcare,Operations & Logistics,10,all__lr
+IT & Engineering,Operations & Logistics,62,all__lr
+Healthcare,IT & Engineering,100,all__lr
+IT & Engineering,Hospitality & F&B,58,all__lr
+Healthcare,Other,6,all__lr
+Healthcare,Admin & HR,4,all__lr
+IT & Engineering,IT & Engineering,1588,all__lr
+IT & Engineering,Design & Media,22,all__lr
+Healthcare,Sales & Business,28,all__lr
+IT & Engineering,Education,4,all__lr
+Marketing,IT & Engineering,192,all__lr
+Marketing,Sales & Business,145,all__lr
+Marketing,Operations & Logistics,16,all__lr
+Healthcare,Marketing,3,all__lr
+Healthcare,Education,2,all__lr
+IT & Engineering,Sales & Business,186,all__lr
+IT & Engineering,Customer Service,6,all__lr
+Marketing,Marketing,1102,all__lr
+Marketing,Design & Media,13,all__lr
+Healthcare,Healthcare,449,all__lr
+Healthcare,Hospitality & F&B,4,all__lr
+Healthcare,Finance & Accounting,3,all__lr
+IT & Engineering,Manufacturing,57,all__lr
+IT & Engineering,Other,17,all__lr
+IT & Engineering,Admin & HR,46,all__lr
+IT & Engineering,Healthcare,11,all__lr
+Marketing,Finance & Accounting,8,all__lr
+Marketing,Admin & HR,19,all__lr
+Marketing,Other,3,all__lr
+Marketing,Education,1,all__lr
+Admin & HR,Admin & HR,806,all__lr
+Manufacturing,Design & Media,6,all__lr
+Manufacturing,Marketing,5,all__lr
+Other,Hospitality & F&B,42,all__lr
+Other,Finance & Accounting,4,all__lr
+Sales & Business,Sales & Business,1906,all__lr
+Sales & Business,Operations & Logistics,32,all__lr
+Admin & HR,Marketing,19,all__lr
+Customer Service,Operations & Logistics,37,all__lr
+Customer Service,Manufacturing,2,all__lr
+Manufacturing,Manufacturing,311,all__lr
+Manufacturing,Sales & Business,20,all__lr
+Other,IT & Engineering,147,all__lr
+Other,Admin & HR,10,all__lr
+Sales & Business,Admin & HR,29,all__lr
+Sales & Business,Other,11,all__lr
+Admin & HR,Finance & Accounting,18,all__lr
+Admin & HR,IT & Engineering,203,all__lr
+Admin & HR,Sales & Business,52,all__lr
+Manufacturing,Healthcare,3,all__lr
+Other,Operations & Logistics,26,all__lr
+Other,Marketing,6,all__lr
+Sales & Business,Customer Service,4,all__lr
+Admin & HR,Education,13,all__lr
+Customer Service,Marketing,32,all__lr
+Customer Service,Admin & HR,15,all__lr
+Customer Service,Design & Media,1,all__lr
+Manufacturing,Operations & Logistics,52,all__lr
+Manufacturing,Finance & Accounting,3,all__lr
+Sales & Business,Hospitality & F&B,16,all__lr
+Sales & Business,Design & Media,2,all__lr
+Admin & HR,Healthcare,2,all__lr
+Admin & HR,Other,3,all__lr
+Customer Service,Finance & Accounting,9,all__lr
+Other,Healthcare,10,all__lr
+Sales & Business,Finance & Accounting,19,all__lr
+Sales & Business,Education,2,all__lr
+Admin & HR,Hospitality & F&B,2,all__lr
+Admin & HR,Manufacturing,2,all__lr
+Customer Service,Education,3,all__lr
+Manufacturing,Other,6,all__lr
+Other,Other,54,all__lr
+Sales & Business,Manufacturing,8,all__lr
+Sales & Business,Healthcare,5,all__lr
+Customer Service,Customer Service,157,all__lr
+Customer Service,Sales & Business,66,all__lr
+Customer Service,Other,3,all__lr
+Customer Service,Hospitality & F&B,4,all__lr
+Other,Manufacturing,3,all__lr
+Sales & Business,IT & Engineering,278,all__lr
+Sales & Business,Marketing,40,all__lr
+Admin & HR,Operations & Logistics,38,all__lr
+Admin & HR,Customer Service,6,all__lr
+Customer Service,IT & Engineering,59,all__lr
+Customer Service,Healthcare,2,all__lr
+Manufacturing,IT & Engineering,136,all__lr
+Manufacturing,Customer Service,2,all__lr
+Manufacturing,Admin & HR,6,all__lr
+Manufacturing,Hospitality & F&B,8,all__lr
+Other,Sales & Business,71,all__lr
+Design & Media,Marketing,78,all__lr
+Design & Media,Design & Media,93,all__lr
+Design & Media,Education,1,all__lr
+Design & Media,Sales & Business,10,all__lr
+Design & Media,Customer Service,1,all__lr
+Design & Media,IT & Engineering,105,all__lr
+Design & Media,Operations & Logistics,11,all__lr
+Design & Media,Manufacturing,17,all__lr
+Design & Media,Healthcare,1,all__lr
+Design & Media,Finance & Accounting,2,all__lr
+Design & Media,Hospitality & F&B,10,all__lr
+Hospitality & F&B,Design & Media,4,all__lr
+Hospitality & F&B,Manufacturing,4,all__lr
+Hospitality & F&B,Hospitality & F&B,596,all__lr
+Hospitality & F&B,Finance & Accounting,3,all__lr
+Hospitality & F&B,Customer Service,2,all__lr
+Operations & Logistics,Admin & HR,32,all__lr
+Operations & Logistics,Hospitality & F&B,8,all__lr
+Operations & Logistics,Manufacturing,17,all__lr
+Operations & Logistics,Customer Service,9,all__lr
+Operations & Logistics,Healthcare,2,all__lr
+Hospitality & F&B,IT & Engineering,130,all__lr
+Operations & Logistics,Marketing,25,all__lr
+Operations & Logistics,Finance & Accounting,15,all__lr
+Operations & Logistics,Design & Media,3,all__lr
+Hospitality & F&B,Other,11,all__lr
+Hospitality & F&B,Healthcare,3,all__lr
+Hospitality & F&B,Operations & Logistics,7,all__lr
+Hospitality & F&B,Sales & Business,37,all__lr
+Hospitality & F&B,Marketing,5,all__lr
+Operations & Logistics,Sales & Business,68,all__lr
+Hospitality & F&B,Admin & HR,4,all__lr
+Operations & Logistics,Operations & Logistics,920,all__lr
+Operations & Logistics,IT & Engineering,251,all__lr
+Operations & Logistics,Other,7,all__lr
+Education,Sales & Business,23,all__lr
+Education,Marketing,8,all__lr
+Education,Customer Service,2,all__lr
+Education,Operations & Logistics,2,all__lr
+Education,Admin & HR,8,all__lr
+Education,Healthcare,4,all__lr
+Education,Hospitality & F&B,1,all__lr
+Education,Education,488,all__lr
+Education,Other,1,all__lr
+Education,IT & Engineering,52,all__lr
+Education,Finance & Accounting,1,all__lr
+Finance & Accounting,Marketing,7,all__nb
+Finance & Accounting,Other,9,all__nb
+Finance & Accounting,Hospitality & F&B,3,all__nb
+Finance & Accounting,Customer Service,20,all__nb
+Finance & Accounting,Admin & HR,44,all__nb
+Finance & Accounting,Operations & Logistics,50,all__nb
+Finance & Accounting,Education,1,all__nb
+Finance & Accounting,Finance & Accounting,966,all__nb
+Finance & Accounting,Sales & Business,63,all__nb
+Finance & Accounting,Healthcare,1,all__nb
+Finance & Accounting,IT & Engineering,26,all__nb
+IT & Engineering,Finance & Accounting,25,all__nb
+IT & Engineering,Marketing,31,all__nb
+Marketing,Customer Service,37,all__nb
+Marketing,Healthcare,7,all__nb
+Marketing,Manufacturing,1,all__nb
+Marketing,Hospitality & F&B,3,all__nb
+Healthcare,Operations & Logistics,3,all__nb
+IT & Engineering,Operations & Logistics,83,all__nb
+Healthcare,IT & Engineering,20,all__nb
+IT & Engineering,Hospitality & F&B,251,all__nb
+Healthcare,Admin & HR,11,all__nb
+Healthcare,Other,12,all__nb
+Healthcare,Customer Service,4,all__nb
+IT & Engineering,IT & Engineering,862,all__nb
+IT & Engineering,Design & Media,96,all__nb
+Healthcare,Sales & Business,13,all__nb
+IT & Engineering,Education,14,all__nb
+Marketing,Sales & Business,225,all__nb
+Marketing,IT & Engineering,27,all__nb
+Marketing,Operations & Logistics,25,all__nb
+Healthcare,Education,9,all__nb
+Healthcare,Marketing,1,all__nb
+IT & Engineering,Sales & Business,268,all__nb
+IT & Engineering,Customer Service,44,all__nb
+Marketing,Marketing,945,all__nb
+Marketing,Design & Media,142,all__nb
+Healthcare,Healthcare,533,all__nb
+Healthcare,Finance & Accounting,1,all__nb
+Healthcare,Hospitality & F&B,2,all__nb
+IT & Engineering,Manufacturing,191,all__nb
+IT & Engineering,Other,110,all__nb
+IT & Engineering,Healthcare,35,all__nb
+IT & Engineering,Admin & HR,81,all__nb
+Marketing,Admin & HR,35,all__nb
+Marketing,Finance & Accounting,46,all__nb
+Marketing,Education,7,all__nb
+Marketing,Other,7,all__nb
+Admin & HR,Admin & HR,837,all__nb
+Manufacturing,Design & Media,9,all__nb
+Manufacturing,Marketing,1,all__nb
+Other,Hospitality & F&B,70,all__nb
+Other,Finance & Accounting,10,all__nb
+Sales & Business,Sales & Business,1719,all__nb
+Sales & Business,Operations & Logistics,55,all__nb
+Admin & HR,Marketing,23,all__nb
+Customer Service,Manufacturing,5,all__nb
+Customer Service,Operations & Logistics,15,all__nb
+Manufacturing,Manufacturing,369,all__nb
+Manufacturing,Sales & Business,5,all__nb
+Other,IT & Engineering,54,all__nb
+Other,Admin & HR,31,all__nb
+Sales & Business,Other,163,all__nb
+Sales & Business,Admin & HR,53,all__nb
+Admin & HR,IT & Engineering,47,all__nb
+Admin & HR,Sales & Business,38,all__nb
+Admin & HR,Finance & Accounting,31,all__nb
+Manufacturing,Healthcare,1,all__nb
+Other,Operations & Logistics,14,all__nb
+Other,Marketing,4,all__nb
+Other,Customer Service,3,all__nb
+Sales & Business,Customer Service,68,all__nb
+Admin & HR,Education,30,all__nb
+Customer Service,Marketing,34,all__nb
+Customer Service,Admin & HR,20,all__nb
+Customer Service,Design & Media,3,all__nb
+Manufacturing,Operations & Logistics,57,all__nb
+Manufacturing,Finance & Accounting,7,all__nb
+Sales & Business,Hospitality & F&B,32,all__nb
+Sales & Business,Design & Media,9,all__nb
+Admin & HR,Other,18,all__nb
+Admin & HR,Healthcare,15,all__nb
+Customer Service,Finance & Accounting,13,all__nb
+Other,Healthcare,14,all__nb
+Sales & Business,Finance & Accounting,28,all__nb
+Sales & Business,Education,24,all__nb
+Admin & HR,Manufacturing,5,all__nb
+Admin & HR,Design & Media,4,all__nb
+Admin & HR,Hospitality & F&B,6,all__nb
+Customer Service,Education,5,all__nb
+Manufacturing,Other,16,all__nb
+Other,Other,114,all__nb
+Other,Design & Media,6,all__nb
+Other,Education,5,all__nb
+Sales & Business,Manufacturing,32,all__nb
+Sales & Business,Healthcare,26,all__nb
+Customer Service,Customer Service,223,all__nb
+Customer Service,Hospitality & F&B,8,all__nb
+Customer Service,Sales & Business,39,all__nb
+Customer Service,Other,6,all__nb
+Other,Manufacturing,12,all__nb
+Sales & Business,IT & Engineering,105,all__nb
+Sales & Business,Marketing,38,all__nb
+Admin & HR,Customer Service,50,all__nb
+Admin & HR,Operations & Logistics,60,all__nb
+Customer Service,IT & Engineering,11,all__nb
+Customer Service,Healthcare,8,all__nb
+Manufacturing,IT & Engineering,53,all__nb
+Manufacturing,Customer Service,5,all__nb
+Manufacturing,Admin & HR,10,all__nb
+Manufacturing,Hospitality & F&B,25,all__nb
+Other,Sales & Business,36,all__nb
+Design & Media,Marketing,56,all__nb
+Design & Media,Admin & HR,2,all__nb
+Design & Media,Design & Media,163,all__nb
+Design & Media,Education,2,all__nb
+Design & Media,Sales & Business,4,all__nb
+Design & Media,Other,3,all__nb
+Design & Media,Customer Service,3,all__nb
+Design & Media,Manufacturing,46,all__nb
+Design & Media,IT & Engineering,25,all__nb
+Design & Media,Operations & Logistics,7,all__nb
+Design & Media,Healthcare,1,all__nb
+Design & Media,Finance & Accounting,4,all__nb
+Design & Media,Hospitality & F&B,13,all__nb
+Hospitality & F&B,Design & Media,4,all__nb
+Hospitality & F&B,Manufacturing,8,all__nb
+Hospitality & F&B,Hospitality & F&B,651,all__nb
+Hospitality & F&B,Finance & Accounting,2,all__nb
+Hospitality & F&B,Customer Service,5,all__nb
+Hospitality & F&B,Education,3,all__nb
+Operations & Logistics,Customer Service,25,all__nb
+Operations & Logistics,Hospitality & F&B,25,all__nb
+Operations & Logistics,Manufacturing,107,all__nb
+Operations & Logistics,Admin & HR,50,all__nb
+Operations & Logistics,Healthcare,3,all__nb
+Hospitality & F&B,IT & Engineering,56,all__nb
+Operations & Logistics,Finance & Accounting,13,all__nb
+Operations & Logistics,Marketing,26,all__nb
+Operations & Logistics,Design & Media,7,all__nb
+Hospitality & F&B,Other,47,all__nb
+Hospitality & F&B,Healthcare,6,all__nb
+Hospitality & F&B,Operations & Logistics,7,all__nb
+Hospitality & F&B,Sales & Business,9,all__nb
+Hospitality & F&B,Marketing,1,all__nb
+Operations & Logistics,Sales & Business,45,all__nb
+Operations & Logistics,Education,2,all__nb
+Hospitality & F&B,Admin & HR,7,all__nb
+Operations & Logistics,Operations & Logistics,927,all__nb
+Operations & Logistics,IT & Engineering,94,all__nb
+Operations & Logistics,Other,33,all__nb
+Education,Sales & Business,10,all__nb
+Education,Customer Service,2,all__nb
+Education,Marketing,3,all__nb
+Education,Admin & HR,15,all__nb
+Education,Healthcare,6,all__nb
+Education,Hospitality & F&B,1,all__nb
+Education,Education,548,all__nb
+Education,Other,1,all__nb
+Education,IT & Engineering,3,all__nb
+Education,Finance & Accounting,1,all__nb

@@ -1,0 +1,312 @@
+% =============================================================================
+% Laporan Progres & Tinjauan Pustaka -- siap dikompilasi di Overleaf (pdfLaTeX).
+%
+% File gambar (opsional) yang diunggah ke folder proyek yang sama:
+%   arsitektur_sistem.png   (Gambar 1: arsitektur sistem)
+% Jika file ini belum ada, dokumen tetap terkompilasi dengan kotak pengganti.
+% =============================================================================
+\documentclass[11pt, a4paper]{article}
+
+% ----------------------------- Tata letak halaman ----------------------------
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{pdflscape}
+
+% -------------------------- Matematika, tabel, gambar ------------------------
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small, labelfont=bf, labelsep=period, skip=6pt]{caption}
+\usepackage{xcolor}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+
+% --------------------------------- Warna -------------------------------------
+\definecolor{navyprimary}{RGB}{15, 41, 74}
+\definecolor{slateaccent}{RGB}{29, 78, 216}
+\definecolor{rowgray}{RGB}{241, 245, 249}
+
+% ------------------------------ Pengaturan umum ------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setstretch{1.08}
+\renewcommand{\arraystretch}{1.25}
+\setlist[enumerate]{leftmargin=*, itemsep=4pt, topsep=4pt}
+\setlist[itemize]{leftmargin=*, itemsep=4pt, topsep=4pt}
+\urlstyle{same}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Nomor halaman di tengah bawah
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{Halaman \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% Judul bagian berwarna biru tua (tanpa nomor, mengikuti dokumen asli)
+\titleformat{\section}{\Large\bfseries\color{navyprimary}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{navyprimary}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=slateaccent,
+    urlcolor=slateaccent,
+    citecolor=slateaccent
+}
+
+\begin{document}
+
+% -------------------------------- Judul --------------------------------------
+\begin{center}
+    {\LARGE\bfseries\color{navyprimary} LAPORAN PROGRES \& TINJAUAN PUSTAKA PENELITIAN\par}
+    \vspace{10pt}
+    {\Large\bfseries Deteksi Kantuk Pengemudi Berbasis Visi Komputer dan Pembelajaran Mendalam Spatio-Temporal\par}
+    \vspace{8pt}
+    {\large\itshape Usulan Topik, Literature Review 15 Publikasi Terkini, Analisis Kritis, dan Rencana Kerja Proyek\par}
+\end{center}
+
+% =============================================================================
+\section*{Identitas Anggota Kelompok}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{} c Y l l @{}}
+    \toprule
+    \textbf{No} & \textbf{Nama Lengkap Mahasiswa} & \textbf{NIM} & \textbf{Peran} \\
+    \midrule
+    1 & Muhammad Ridho Rizqullah & 20230140131 & Ketua Kelompok \\
+    2 & Muhammad Irfan Fauzi & 20230140136 & Anggota \\
+    \bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\section*{Usulan Topik Penelitian}
+
+\textbf{Judul Usulan Topik:} Sistem Deteksi Dini Kantuk Pengemudi Real-Time Berbasis Ekstraksi Fitur Geometris Wajah (EAR/MAR) dan Arsitektur Hybrid Spatio-Temporal Ringan (Lightweight CNN--Transformer/GRU)
+
+\subsection*{Latar Belakang Masalah}
+Kantuk saat berkendara (\emph{driver drowsiness}) merupakan salah satu penyebab utama kecelakaan lalu lintas fatal akibat penurunan kewaspadaan, perlambatan waktu reaksi, dan risiko terjadinya \emph{microsleep} dalam hitungan detik. Metode deteksi berbasis sinyal fisiologis seperti EEG atau ECG memang memiliki akurasi tinggi, namun bersifat intrusif dan tidak praktis diterapkan pada kendaraan harian karena membutuhkan sensor yang menempel di tubuh pengemudi. Pendekatan non-intrusif berbasis visi komputer (kamera kabin) menawarkan solusi yang lebih aplikatif.
+
+Meskipun demikian, sistem deteksi kantuk berbasis citra menghadapi tantangan nyata berupa variasi pencahayaan kabin (siang/malam, silau lampu), oklusi parsial (kacamata atau masker), inkonsistensi ekspresi antarindividu, serta keterbatasan komputasi perangkat tepi (\emph{edge device}) di dalam kendaraan. Selain itu, banyak model klasifikasi citra statis hanya mengenali status mata terbuka/tertutup per \emph{frame} tanpa menangkap dinamika temporal transisi dari kondisi sadar menuju mengantuk.
+
+\subsection*{Gambaran Input dan Output Sistem}
+Untuk memberikan kejelasan alur kerja prototipe yang akan dibangun, berikut adalah spesifikasi input dan output sistem:
+
+\begin{itemize}
+    \item \textbf{Input Sistem:} Berupa citra mata statis dari MRL Eye Dataset maupun sekuens \emph{frame} dari dataset video perilaku pengemudi yang tersedia (NTHU-DDD dan YawDD). Pada setiap \emph{frame}, dilakukan deteksi titik \emph{facial landmark} untuk memotong area minat (\emph{Region of Interest}/ROI) mata kiri dan kanan ($224 \times 224$ piksel) sekaligus menghitung fitur geometris \emph{Eye Aspect Ratio} (EAR) dan \emph{Mouth Aspect Ratio} (MAR).
+    \item \textbf{Output Sistem:} Berupa skor probabilitas klasifikasi kondisi kesadaran (Open/Awake vs Closed/Drowsy), metrik temporal (jumlah \emph{frame} mata tertutup beruntun dan skor PERCLOS), serta indikator peringatan visual dan log deteksi apabila durasi penutupan mata pada sekuens video melewati ambang batas kritis ($\geq 0{,}8$ detik).
+\end{itemize}
+
+\subsection*{Kandidat Dataset yang Akan Digunakan}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{4.6cm} Y @{}}
+\toprule
+\textbf{Nama Dataset} & \textbf{Sumber / Tautan Akses} & \textbf{Gambaran Jumlah \& Karakteristik Data} \\
+\midrule
+MRL Eye Dataset (Media Research Lab) & Media Research Lab (VSB-TUO) \newline \url{https://mrl.cs.vsb.cz/eyedataset} & Terdiri atas 84.898 citra mata dari 37 subjek dengan variasi kondisi pencahayaan, penggunaan kacamata, refleksi cahaya, arah pandangan, dan status mata terbuka maupun tertutup. Dataset ini banyak digunakan untuk klasifikasi kondisi mata dan deteksi kantuk berbasis visi komputer. \\
+\addlinespace
+NTHU Driver Drowsiness Detection Dataset (NTHU-DDD) & National Tsing Hua University Computer Vision Lab \newline \url{http://cv.cs.nthu.edu.tw/php/callforpaper/datasets/DDD/} & Dataset video perilaku pengemudi dari 36 partisipan yang direkam dalam berbagai kondisi operasional, meliputi tanpa kacamata, berkacamata, kacamata hitam, malam hari, serta kombinasi malam hari dengan penggunaan kacamata. Dataset dirancang khusus untuk penelitian deteksi kantuk pengemudi berbasis video. \\
+\addlinespace
+YawDD (Yawning Detection Dataset) & IEEE DataPort / University of Ottawa \newline \url{https://ieee-dataport.org/open-access/yawdd-yawning-detection-dataset} & Dataset video pengemudi yang berfokus pada aktivitas \emph{yawning} (menguap) sebagai indikator kantuk. Video direkam menggunakan kamera dasbor dan kamera kaca spion dengan variasi subjek, pose wajah, dan kondisi berkendara. Dataset banyak digunakan untuk penelitian deteksi kantuk berbasis ekspresi wajah dan analisis gerakan mulut. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\section*{Arsitektur Sistem yang Diusulkan}
+Alur sistem terdiri atas tiga tahap utama, yaitu akuisisi dan pra-pemrosesan data dari dataset, klasifikasi status mata dengan model \emph{hybrid} CNN--Transformer, serta analisis temporal dan pemicu peringatan (Gambar~\ref{fig:arsitektur}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{arsitektur_sistem.png}{%
+    \includegraphics[width=0.9\textwidth]{arsitektur_sistem.png}%
+}{%
+    \fbox{\parbox{0.85\textwidth}{\centering\vspace{3cm}Letakkan \texttt{arsitektur\_sistem.png} di folder proyek\vspace{3cm}}}%
+}
+\caption{Arsitektur sistem deteksi kantuk pengemudi berbasis dataset citra dan video (garis putus-putus: pemrosesan berlanjut ke \emph{frame} berikutnya).}
+\label{fig:arsitektur}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Tahap 1 -- Akuisisi \& Pra-pemrosesan:} Data masuk berupa citra dari MRL Eye Dataset serta ekstraksi \emph{frame} dari dataset video (NTHU-DDD dan YawDD). Area mata dideteksi dengan MediaPipe Face Mesh, lalu diresize ke $224 \times 224$ piksel dan dinormalisasi ke rentang $[0{,}1]$.
+    \item \textbf{Tahap 2 -- Hybrid CNN--Transformer:} CNN \emph{backbone} mengekstraksi fitur spasial lokal, kemudian fitur diubah menjadi \emph{patch embedding} dengan \emph{positional encoding} dan diproses Transformer \emph{encoder} (\emph{multihead self-attention}). \emph{Classification head} (MLP + Softmax) menghasilkan kelas Open atau Closed.
+    \item \textbf{Tahap 3 -- Analisis Temporal \& Peringatan:} Jika mata terprediksi Closed, sistem menghitung durasi penutupan dan skor PERCLOS. Bila durasi $\geq 0{,}8$ detik atau PERCLOS mencapai level kritis, sistem memicu tanda peringatan deteksi kantuk; selain itu pemrosesan berlanjut ke \emph{frame} berikutnya dalam sekuens video. Prediksi Open ditandai sebagai kondisi normal.
+\end{itemize}
+
+% =============================================================================
+% Tabel literature review: 7 kolom, ditempatkan pada halaman landscape
+% =============================================================================
+\begin{landscape}
+\section*{Tabel Literature Review (15 Paper Relevan)}
+Berikut adalah sintesis 15 publikasi ilmiah yang relevan dengan deteksi kantuk pengemudi menggunakan pembelajaran mendalam, visi komputer, dan pemodelan multimodal:
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{longtable}{@{} L{0.03\linewidth} L{0.17\linewidth} L{0.09\linewidth} L{0.15\linewidth} L{0.14\linewidth} L{0.17\linewidth} L{0.15\linewidth} @{}}
+\toprule
+\textbf{No} & \textbf{Judul} & \textbf{Penulis (Tahun)} & \textbf{Sumber \& DOI} & \textbf{Dataset} & \textbf{Metode} & \textbf{Hasil Utama} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{No} & \textbf{Judul} & \textbf{Penulis (Tahun)} & \textbf{Sumber \& DOI} & \textbf{Dataset} & \textbf{Metode} & \textbf{Hasil Utama} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\emph{bersambung ke halaman berikutnya}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+1 & A smart vision system for early driver drowsiness detection using CNN-transformer hybrid model with attention-based learning & Bouyer et al. (2026) & Discover Artificial Intelligence, Vol. 6 \newline DOI: \nolinkurl{10.1007/s44163-026-01575-8} & Sekuens video perilaku pengemudi (Alert vs Drowsy) & Ekstraksi keyframe adaptif (chi-square), MediaPipe Face Mesh (EAR, MAR, kedipan), Hybrid CNN-Transformer dengan attention & Akurasi 97,5\%, skor F1 tinggi, dan tingkat false alarm rendah untuk deteksi dini real-time. \\
+\addlinespace
+2 & DRISTI: A Spatio-Temporal Deep Learning Framework for Real-Time Driver Drowsiness Detection & Paul et al. (2026) & Procedia Computer Science, Vol. 283, pp. 2844-2854 \newline DOI: \nolinkurl{10.1016/J.PROCS.2026.06.353} & Dataset video wajah pengemudi multikelas (Not Drowsy, Transient Drowsy, Drowsy) & Seleksi frame dinamis, encoder Vision Transformer (ViT) + LSTM dengan additive attention & Akurasi 89,9\%, Macro F1 91,2\%, Weighted F1 93,5\%, ROC-AUC hingga 0,98. \\
+\addlinespace
+3 & Towards generalizable driver drowsiness detection: A unified framework with geometric transformations and self-correcting adversarial learning & Li et al. (2026) & Expert Systems with Applications, Vol. 323 \newline DOI: \nolinkurl{10.1016/J.ESWA.2026.132423} & Tiga dataset publik deteksi kantuk pengemudi (lintas domain/kamera) & DrowsyDG-Video: augmentasi landmark geometris multi-view, adversarial gradient reversal, bobot sampel koreksi-diri & Mengungguli metode generalisasi domain sebelumnya sebesar 2,7\%--5,3\% di tiga dataset publik. \\
+\addlinespace
+4 & A real-time design and implementation of intelligent drowsiness and fatigue recognition system for enhancing driver safety & El-Nabi et al. (2025) & Engineering Applications of Artificial Intelligence, Vol. 162 \newline DOI: \nolinkurl{10.1016/J.ENGAPPAI.2025.112665} & MRL Eye Dataset (>84.000 citra mata) & Sistem IDFR: Customized CNN dengan transfer learning, seleksi ROI, dan Eye Aspect Ratio (EAR threshold 0,2) & Akurasi 98,50\%, mengungguli VGG16, VGG19, ResNet152, dan DenseNet201 pada kondisi minim cahaya dan oklusi. \\
+\addlinespace
+5 & CNN-ViT: A multifeature learning based approach for driver drowsiness detection & Venkateswarlu \& Chirra (2025) & Array, Vol. 27 \newline DOI: \nolinkurl{10.1016/J.ARRAY.2025.100425} & Dua dataset citra wajah/mata (Dataset-1 \& 2; 4 kelas: Closed, Open, no\_yawn, yawn) & Hybrid paralel CNN (DenseNet121, VGG16, VGG19, ResNet50) dan Vision Transformer (ViT) & ResNet50\_ViT 99,76\% (Dataset-1); VGG19\_ViT 98,21\% (Dataset-2). \\
+\addlinespace
+6 & Driver Drowsiness Detection System Based on AI-Assisted Recognition & Caiza et al. (2026) & Procedia Computer Science, Vol. 290, pp. 491-499 \newline DOI: \nolinkurl{10.1016/J.PROCS.2026.08.422} & Citra wajah berlabel (mata tertutup, sadar, menguap, microsleep) & YOLOv8 pada Jetson Xavier NX (kamera IMX219) + metrik PERCLOS & mAP@0.5 0,676; akurasi mata tertutup 92\%, sadar 93\%, 25--30 FPS. \\
+\addlinespace
+7 & Neuro-cognitive AI-driven system for preventing road accidents through driver drowsiness alerts & Mahapatra et al. (2026) & Array, Vol. 29 \newline DOI: \nolinkurl{10.1016/J.ARRAY.2025.100631} & Video ekspresi wajah dan pergerakan mata pengemudi & Hybrid CNN (spasial) + GRU (temporal) dengan analisis EAR pada Raspberry Pi & Mendeteksi penurunan EAR berkelanjutan dan memicu peringatan visual/audio real-time. \\
+\addlinespace
+8 & Advanced forecasting of driver drowsiness events: Non-intrusive data and multimodal BiLSTM-based modeling & Mora et al. (2026) & Biomedical Signal Processing and Control, Vol. 119 \newline DOI: \nolinkurl{10.1016/J.BSPC.2026.109793} & Database multimodal simulator mengemudi (30 sukarelawan, 3 skenario) & Sensor non-intrusif FSR, telemetri, EEG/ECG/EMG, regresi/ResNet + BiLSTM (jendela 7 menit) & Deteksi regresi 96,4\%, forecasting BiLSTM 86,0\%, FSR murni 90,5\%. \\
+\addlinespace
+9 & Dual-Modal Drowsiness Detection to Enhance Driver Safety & Chew et al. (2024) & Computers, Materials and Continua, Vol. 81(3), pp. 4397-4417 \newline DOI: \nolinkurl{10.32604/CMC.2024.056367} & Uji laboratorium (webcam Logitech BRIO 4K) \& kendaraan nyata (6 partisipan) & Dual-modal non-kontak: pengenalan wajah + detak jantung berbasis kamera (CNN, ResNet, DenseNet) & CNN mengungguli ResNet50, ResNet152v2, DenseNet; stabil mendeteksi penurunan detak jantung saat mengantuk. \\
+\addlinespace
+10 & Enhancing Driver Safety with MobileNet V2-Based Transfer Learning for Drowsiness Detection & Rajput et al. (2025) & Procedia Computer Science, Vol. 259, pp. 1239-1248 \newline DOI: \nolinkurl{10.1016/J.PROCS.2025.04.079} & Citra mata berlabel (terbuka/tertutup) dari umpan video kendaraan & MobileNet V2 dengan transfer learning dan fine-tuning untuk status mata & Akurasi 98,5\% dengan efisiensi komputasi tinggi untuk video real-time. \\
+\addlinespace
+11 & Fusion of EEG signals with adaptive encoder network-based attention deep learning for real-time driver drowsiness detection & You et al. (2027) & Biomedical Signal Processing and Control, Vol. 131 \newline DOI: \nolinkurl{10.1016/J.BSPC.2026.111692} & Sinyal EEG pengemudi & STFT ke citra + Adaptive Variational Autoencoder dengan Region Attention LSTM & Akurasi 93,8\%, presisi 94,66\%, melampaui klasifikasi EEG konvensional. \\
+\addlinespace
+12 & Low-intrusive drowsiness detection for underground office workers: Subject-independent validation with heart rate and computer vision & Ye et al. (2026) & Journal of Building Engineering, Vol. 124 \newline DOI: \nolinkurl{10.1016/J.JOBE.2026.116103} & Eksperimen 7 hari, 12 partisipan, lingkungan tertutup & Fusi kedipan (BF), detak jantung (HR), Facial Action Units (FAUs) + SVM & Subject-independent: F1 0,718, AUC 0,748, akurasi 68,0\%. \\
+\addlinespace
+13 & Facial Landmark and YOLOv5 Drowsiness Detection System & Kanigoro \& Asdyo (2024) & Procedia Computer Science, Vol. 245, pp. 548-554 \newline DOI: \nolinkurl{10.1016/j.procs.2024.10.281} & WIDER FACE (deteksi wajah dan kondisi kantuk) & Integrasi facial landmark dan YOLOv5 berbasis kamera & Akurasi deteksi naik 23\% (kepercayaan 0,71), namun mAP@0.5 stagnan di atas 0,3. \\
+\addlinespace
+14 & Drowsy Detection System by Facial Landmark and Light Gradient Boosting Machine Method & Asdyo et al. (2023) & Procedia Computer Science, Vol. 227, pp. 500-507 \newline DOI: \nolinkurl{10.1016/j.procs.2023.10.551} & Perilaku wajah pengemudi via aplikasi prototipe PC & Koordinat facial landmark + klasifikasi LightGBM & Akurasi prototipe naik 21,8\% dari penelitian acuan dengan peringatan suara 5 detik. \\
+\addlinespace
+15 & A comparative review of driver drowsiness detection systems: Recent advances, applications, challenges, and future directions & Peker et al. (2026) & Measurement, Vol. 279 \newline DOI: \nolinkurl{10.1016/J.MEASUREMENT.2026.121676} & Studi literatur komparatif (berbasis kendaraan, visi, fisiologis, hybrid) & Tinjauan terstruktur menurut intrusivitas sensor, prinsip pengukuran, ekstraksi fitur, dan protokol evaluasi & Performa sangat dipengaruhi protokol evaluasi (subject-independent) dan beban sensor. \\
+\end{longtable}
+}
+\end{landscape}
+
+% =============================================================================
+\section*{Analisis Kritis 3 Paper Terpilih}
+Dari 15 literatur di atas, dipilih tiga publikasi yang paling dekat dengan fokus penelitian kami (visi komputer non-intrusif, fitur geometris wajah, pemodelan temporal, dan generalisasi lintas kondisi):
+
+\subsection*{Paper 1: A smart vision system for early driver drowsiness detection using CNN--transformer hybrid model with attention-based learning}
+\textbf{Penulis:} Bouyer et al. (2026) \textbar{} \textbf{Jurnal:} Discover Artificial Intelligence \textbar{} \textbf{Referensi Tabel:} [No. 1]
+
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Temuan Utama:} Penggabungan ekstraksi \emph{keyframe} adaptif (berbasis histogram dan jarak chi-square), ekstraksi fitur geometris menggunakan MediaPipe Face Mesh (EAR, MAR, dan atribut kedipan), serta arsitektur hybrid CNN--Transformer berbasis \emph{attention} mampu mengklasifikasikan status Alert dan Drowsy dengan akurasi 97,5\% serta menekan tingkat alarm palsu (\emph{false alarm rate}) secara signifikan.
+    \item \textbf{Gap yang Diangkat:} Penelitian sebelumnya cenderung memproses seluruh \emph{frame} video secara mentah yang menimbulkan redundansi komputasi tinggi, atau hanya mengandalkan fitur spasial statis sehingga gagal menangkap transisi perilaku jangka pendek maupun jangka panjang secara efisien untuk peringatan dini.
+    \item \textbf{Kekurangan / Keterbatasan:} Klasifikasi masih bersifat biner (Alert vs Drowsy) sehingga belum membedakan fase transisi kantuk ringan (\emph{transient drowsiness}). Selain itu, evaluasi belum menguji ketahanan model secara eksplisit pada kondisi oklusi berat (kacamata hitam/masker) serta belum diukur latensi inferensinya pada perangkat \emph{embedded} berdaya rendah.
+\end{enumerate}
+
+\subsection*{Paper 2: DRISTI: A Spatio-Temporal Deep Learning Framework for Real-Time Driver Drowsiness Detection}
+\textbf{Penulis:} Paul et al. (2026) \textbar{} \textbf{Jurnal:} Procedia Computer Science \textbar{} \textbf{Referensi Tabel:} [No. 2]
+
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Temuan Utama:} Kerangka kerja DRISTI memadukan \emph{encoder} Vision Transformer (ViT) dengan jaringan LSTM dan \emph{additive attention} serta seleksi \emph{frame} dinamis untuk mengenali tiga tingkat kondisi: Not Drowsy, Transient Drowsy, dan Drowsy dengan skor Weighted F1 sebesar 93,5\% dan ROC-AUC 0,98.
+    \item \textbf{Gap yang Diangkat:} Pendekatan konvolusional tradisional memiliki keterbatasan dalam menangkap hubungan spasial global antararea wajah (mata, mulut, kemiringan kepala) secara bersamaan dalam lingkungan dengan variabilitas tinggi dan sumber daya komputasi terbatas.
+    \item \textbf{Kekurangan / Keterbatasan:} Penggunaan \emph{backbone} Vision Transformer murni untuk ekstraksi fitur tiap \emph{frame} masih memiliki kompleksitas memori yang lebih besar dibandingkan CNN ringan (seperti MobileNetV2). Di samping itu, akurasi keseluruhan (89,9\%) masih menyisakan ruang peningkatan khususnya pada kelas Transient Drowsy (ROC-AUC 0,92) yang secara visual sangat mirip dengan kondisi normal.
+\end{enumerate}
+
+\subsection*{Paper 3: Towards generalizable driver drowsiness detection: A unified framework with geometric transformations and self-correcting adversarial learning}
+\textbf{Penulis:} Li et al. (2026) \textbar{} \textbf{Jurnal:} Expert Systems with Applications \textbar{} \textbf{Referensi Tabel:} [No. 3]
+
+\begin{enumerate}[label=\alph*.]
+    \item \textbf{Temuan Utama:} Framework DrowsyDG-Video yang mengombinasikan augmentasi landmark geometris multi-sudut pandang, pembelajaran \emph{adversarial} (\emph{gradient reversal}), dan pembobotan sampel koreksi-diri meningkatkan kemampuan generalisasi lintas dataset publik sebesar 2,7\% hingga 5,3\% dibandingkan metode deteksi kantuk dan \emph{domain generalization} terkini.
+    \item \textbf{Gap yang Diangkat:} Model deteksi kantuk sering mengalami penurunan performa drastis saat diterapkan di dunia nyata akibat tiga faktor: perbedaan anatomi wajah antarindividu, perbedaan sudut/pencahayaan kamera antar-lingkungan, serta inkonsistensi pelabelan subjektif vs objektif pada dataset pelatihan.
+    \item \textbf{Kekurangan / Keterbatasan:} Proses pelatihan multi-komponen (augmentasi sintetis + modul \emph{adversarial}) meningkatkan kompleksitas fase \emph{training} dan membutuhkan penyetelan hiperparameter yang sensitif. Model ini juga berfokus pada penyelarasan domain spasial-geometris dan belum mengoptimalkan arsitektur inferensi ringan untuk perangkat tepi (\emph{edge computing}).
+\end{enumerate}
+
+% =============================================================================
+\section*{Research Gap Proyek}
+Berdasarkan sintesis tabel 15 literatur dan analisis kritis terhadap tiga paper utama di atas, teridentifikasi celah penelitian (\emph{research gap}) yang menjadi fokus proyek ini:
+
+\begin{enumerate}
+    \item \textbf{Kesenjangan antara Akurasi Spatio-Temporal Tinggi dan Efisiensi Komputasi:} Penelitian seperti Venkateswarlu \& Chirra (2025) dan Paul et al. (2026) membuktikan keunggulan arsitektur berbasis Vision Transformer dan pemodelan sekuensial, namun bobot komputasinya cukup berat untuk perangkat kabin berdaya rendah. Sebaliknya, model ringan seperti MobileNetV2 (Rajput et al., 2025) atau YOLOv8 (Caiza et al., 2026) umumnya hanya melakukan klasifikasi per \emph{frame} tanpa memodelkan dinamika temporal transisi kantuk.
+    \item \textbf{Kurangnya Fusi Fitur Geometris Eksplisit dengan Representasi Visual Lintas Kondisi:} Sebagaimana disoroti Li et al. (2026) dan Peker et al. (2026), evaluasi model sering tidak diuji secara ketat lintas subjek (\emph{subject-independent}) maupun lintas skenario pencahayaan/oklusi (malam hari dan pengguna kacamata).
+\end{enumerate}
+
+\textbf{Kebaharuan / Perbedaan Proyek:} Proyek ini mengusulkan arsitektur \emph{dual-branch} ringan yang menggabungkan ekstraksi fitur visual spasial menggunakan \emph{backbone} CNN ringan (MobileNetV2) dengan fitur geometris terukur dari MediaPipe Face Mesh (EAR, MAR, dan durasi kedipan/PERCLOS), yang kemudian diproses oleh modul \emph{Gated Recurrent Unit} (GRU) untuk menangkap pola temporal transisi kantuk. Evaluasi akan dilakukan menggunakan protokol \emph{cross-subject validation} pada gabungan dataset MRL Eye, NTHU-DDD, dan YawDD guna menjamin ketahanan pada kondisi minim cahaya dan pengguna kacamata.
+
+% =============================================================================
+\section*{Kendala serta Langkah Penanganan}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}p{6.2cm} Y @{}}
+\toprule
+\textbf{No} & \textbf{Kendala yang Dihadapi Minggu Ini} & \textbf{Langkah Penanganan yang Sudah / Akan Dilakukan} \\
+\midrule
+1 & Perbedaan protokol pelabelan antar-paper dan antar-dataset (sebagian hanya melabeli open/closed eyes, sedangkan yang lain melabeli perilaku utuh seperti menguap dan microsleep). & Menetapkan standar taksonomi label terpadu berbasis indikator mata (EAR/PERCLOS) dan mulut (MAR), serta mengombinasikan dataset MRL Eye (fokus mata) dengan NTHU-DDD dan YawDD (fokus video perilaku). \\
+\addlinespace
+2 & Ukuran file video mentah pada dataset NTHU-DDD dan YawDD cukup besar sehingga memperlambat proses pengunduhan dan prapemrosesan awal di komputer lokal. & Menerapkan strategi ekstraksi keyframe adaptif dan pemotongan wilayah wajah (face ROI cropping) sebelum pelatihan model agar ukuran penyimpanan lebih ringkas dan beban komputasi berkurang. \\
+\addlinespace
+3 & Keterbatasan perangkat keras GPU lokal untuk melatih arsitektur hybrid spatio-temporal pada data sekuensial video. & Memanfaatkan lingkungan komputasi awan (Google Colab / Kaggle Notebook) dengan akselerasi GPU serta merancang arsitektur berbasis MobileNetV2 dan GRU yang memiliki jumlah parameter jauh lebih ringan dibanding ViT atau LSTM penuh. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\section*{Rencana Kerja Minggu Berikutnya}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{3.0cm} Y Y @{}}
+\toprule
+\textbf{Target Mingguan} & \textbf{Aktivitas Teknis yang Akan Dikerjakan} & \textbf{Luaran (Deliverable)} \\
+\midrule
+Akuisisi \& Eksplorasi Dataset & Mengunduh kandidat dataset (MRL Eye, NTHU-DDD, dan YawDD), memeriksa distribusi kelas, serta membagi data berdasarkan subjek (subject-independent split: 70\% latih, 15\% validasi, 15\% uji). & Repositori dataset terstruktur dan laporan statistik distribusi kelas. \\
+\addlinespace
+Pipeline Prapemrosesan \& Ekstraksi Landmark & Membangun skrip Python untuk deteksi wajah dan ekstraksi 468 titik landmark menggunakan MediaPipe Face Mesh, serta menghitung nilai deret waktu EAR, MAR, dan frekuensi kedipan. & Skrip prapemrosesan otomatis dan dataset fitur geometris siap latih. \\
+\addlinespace
+Implementasi Model Baseline & Melatih model baseline klasifikasi citra statis (MobileNetV2) dan membandingkan akurasi awalnya terhadap skenario pencahayaan normal vs malam hari. & Kode baseline model dan metrik evaluasi awal (Akurasi, F1-Score, FPS). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\section*{Kontribusi Anggota Kelompok}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.4cm} Y @{}}
+\toprule
+\textbf{Nama Anggota} & \textbf{Pembagian Tugas dan Kontribusi Minggu Ini} \\
+\midrule
+\textbf{Muhammad Ridho Rizqullah} \newline NIM: 20230140131 & Merumuskan topik penelitian dan latar belakang masalah, menyusun sintesis research gap proyek, menganalisis Paper Terpilih (Bouyer et al., 2026) dan (Paul et al., 2026), serta mengoordinasikan penyusunan laporan akhir. \\
+\addlinespace
+\textbf{Muhammad Irfan Fauzi} \newline NIM: 20230140136 & Melakukan pencarian dan kurasi 15 publikasi ilmiah (2023--2027), menyusun tabel literature review lengkap dengan metadata DOI, memverifikasi tautan kandidat dataset (MRL Eye, NTHU-DDD, YawDD), merumuskan kendala serta rencana kerja minggu berikutnya, dan menganalisis Paper Terpilih (Li et al., 2026). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

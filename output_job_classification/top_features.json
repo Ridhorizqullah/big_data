@@ -1,0 +1,93 @@
+{
+    "Admin & HR": [
+        "administration",
+        "recruiter",
+        "admin",
+        "legal",
+        "payroll"
+    ],
+    "Customer Service": [
+        "ttl_customer",
+        "skills customer",
+        "penagihan",
+        "gamer",
+        "solving customer"
+    ],
+    "Design & Media": [
+        "instagram marketing",
+        "marketing social",
+        "content",
+        "drink",
+        "ttl_design"
+    ],
+    "Education": [
+        "tutor",
+        "teacher",
+        "teachers",
+        "dosen",
+        "training"
+    ],
+    "Finance & Accounting": [
+        "accounting",
+        "budget",
+        "finance",
+        "tax",
+        "audit"
+    ],
+    "Healthcare": [
+        "apoteker",
+        "pharmacy",
+        "pharmacist",
+        "radiografer",
+        "bidan"
+    ],
+    "Hospitality & F&B": [
+        "chef",
+        "tour",
+        "cook",
+        "cleaning",
+        "restaurant"
+    ],
+    "IT & Engineering": [
+        "database",
+        "ttl_mekanik",
+        "ttl_proyek",
+        "partner collection",
+        "restaurant management"
+    ],
+    "Manufacturing": [
+        "machine operator",
+        "packing teamwork",
+        "maintenance mekanik",
+        "teamwork packing",
+        "mekanik"
+    ],
+    "Marketing": [
+        "ttl_marketing",
+        "seo",
+        "marketing communications",
+        "live",
+        "pemasaran"
+    ],
+    "Operations & Logistics": [
+        "driving",
+        "logistics management",
+        "team management",
+        "logistics",
+        "logistics distribution"
+    ],
+    "Other": [
+        "gardener",
+        "kebun",
+        "geologist",
+        "ttl_strategy",
+        "store operations"
+    ],
+    "Sales & Business": [
+        "ttl_sales",
+        "kasir",
+        "sales",
+        "store operations",
+        "account manager"
+    ]
+}

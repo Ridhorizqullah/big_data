@@ -1,0 +1,13 @@
+{
+  "input": "hdfs://localhost:9000/data/raw/merged/merged_jobs.csv",
+  "output": "hdfs://localhost:9000/output/jobs_baseline_v1",
+  "seed": 42,
+  "train_fraction": 0.8,
+  "inner_train_fraction": 0.8,
+  "max_labels": 100,
+  "shuffle_partitions": 8,
+  "stopwords": "stopwords_id.txt",
+  "features": {"vocab_size": 30000, "min_df": 2.0},
+  "lr": {"maxIter": 100, "regParam": 0.1, "elasticNetParam": 0.0},
+  "nb": {"smoothing": 1.0}
+}

@@ -1,0 +1,24 @@
+# Environments & Secrets (Never commit credentials)
+.env
+.env.local
+.streamlit/secrets.toml
+
+# Python cache & logs
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+
+# Large raw datasets (> 100 MB GitHub limit)
+merged_jobs.csv
+merged_jobs_clean_v2.csv
+data/
+
+# Saved heavy PySpark model binaries (export via scripts/export_pyspark_models.py)
+saved_models/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
