@@ -295,13 +295,13 @@ with st.sidebar:
     st.markdown("---")
 
     nav_page = st.radio(
-        "🧭 Navigasi Halaman",
+        "Navigasi halaman",
         [
-            "🌐 Interactive Analytics (4 Dashboards)",
-            "📊 Evaluasi Detail & Confusion Matrix",
-            "🎯 Classification (Single)",
-            "📦 Batch Classification (CSV)",
-            "📜 Prediction History",
+            "Analitik interaktif",
+            "Evaluasi detail dan confusion matrix",
+            "Klasifikasi tunggal",
+            "Klasifikasi batch (CSV)",
+            "Riwayat prediksi",
         ],
         index=0,
     )
@@ -313,8 +313,8 @@ with st.sidebar:
     all_cats = sorted(df_preds_all["category_label"].dropna().unique().tolist())
     selected_cats = all_cats
 
-    if nav_page == "📊 Evaluasi Detail & Confusion Matrix":
-        st.subheader("🎛️ Filter Interaktif")
+    if nav_page == "Evaluasi detail dan confusion matrix":
+        st.subheader("Filter interaktif")
 
         # 1. Pilihan Model
         selected_model = st.selectbox(
@@ -356,16 +356,16 @@ if selected_cats:
 # ==============================================================================
 # 4. ROUTING HALAMAN BARU VS DASHBOARD EVALUASI UTAMA
 # ==============================================================================
-if nav_page == "🌐 Interactive Analytics (4 Dashboards)":
+if nav_page == "Analitik interaktif":
     render_tableau_analytics_page()
     st.stop()
-elif nav_page == "🎯 Classification (Single)":
+elif nav_page == "Klasifikasi tunggal":
     render_single_classification_page(CATEGORIES)
     st.stop()
-elif nav_page == "📦 Batch Classification (CSV)":
+elif nav_page == "Klasifikasi batch (CSV)":
     render_batch_classification_page()
     st.stop()
-elif nav_page == "📜 Prediction History":
+elif nav_page == "Riwayat prediksi":
     render_prediction_history_page(CATEGORIES)
     st.stop()
 

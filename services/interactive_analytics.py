@@ -267,7 +267,12 @@ def _render_market_tab(data: Dict[str, Any]) -> None:
     k3.markdown(_kpi_card("Provinsi Terpadat", top_prov, f"{top_prov_cnt:,} lowongan terpetakan"), unsafe_allow_html=True)
     k4.markdown(_kpi_card("Cakupan Peta Provinsi", f"{coverage_pct:.1f}%", f"{mapped_cnt:,} dari {total_jobs:,} lowongan"), unsafe_allow_html=True)
 
-    st.markdown("##### 🗺️ Sebaran Lowongan Kerja per Provinsi di Indonesia (Interaktif)")
+    st.info(
+        f"Ringkasan HR: Permintaan tertinggi ada di kategori {top_cat} ({top_cat_pct:.1f}% dari {total_jobs:,} lowongan). "
+        f"Sebaran terbanyak berada di {top_prov} ({top_prov_cnt:,} lowongan). "
+        "Gunakan peta untuk melihat wilayah dengan persaingan rekrutmen tinggi atau wilayah alternatif di luar Jawa."
+    )
+    st.markdown("##### Sebaran lowongan kerja per provinsi")
     if not df_prov_f.empty:
         prov_cat_top = (
             df_prov_f.groupby(["province", "predicted_category"], as_index=False)["total_jobs"]
@@ -346,7 +351,7 @@ def _render_market_tab(data: Dict[str, Any]) -> None:
     st.markdown("---")
     c_left, c_right = st.columns([1.15, 1.0])
     with c_left:
-        st.markdown("##### 📊 Distribusi Lowongan per Kategori")
+        st.markdown("##### Distribusi lowongan per kategori")
         compare_mode = st.radio(
             "Tampilan Kategori:",
             ["Hasil Prediksi Model", "Bandingkan Prediksi vs Aktual"],
@@ -385,7 +390,7 @@ def _render_market_tab(data: Dict[str, Any]) -> None:
         st.plotly_chart(fig_cat, use_container_width=True)
 
     with c_right:
-        st.markdown(f"##### 📍 Top {top_n_loc} Kota / Lokasi Spesifik")
+        st.markdown(f"##### Top {top_n_loc} kota atau lokasi spesifik")
         if not df_loc_f.empty:
             loc_agg = (
                 df_loc_f.groupby("location", as_index=False)["total_jobs"]
@@ -450,7 +455,14 @@ def _render_skills_tab(data: Dict[str, Any]) -> None:
     k3.markdown(_kpi_card("Skill #1 Paling Dicari", str(skill_totals.iloc[0]["skill_name"]), f"{int(skill_totals.iloc[0]['job_count']):,} lowongan"), unsafe_allow_html=True)
     k4.markdown(_kpi_card("Kategori Paling Beragam", str(cat_diversity.index[0]), f"{int(cat_diversity.iloc[0])} skill unik"), unsafe_allow_html=True)
 
-    st.markdown(f"##### 🛠️ Top {len(top_skill_names)} Keterampilan Paling Dibutuhkan")
+    top3_skills = ", ".join(
+        f"{r['skill_name']} ({int(r['job_count'])})" for _, r in skill_totals.head(3).iterrows()
+    )
+    st.info(
+        f"Rekomendasi kualifikasi HR ({focus_cat}): Tiga keterampilan paling sering diminta adalah {top3_skills}. "
+        "Gunakan daftar ini sebagai acuan syarat wajib pada lowongan dan penyaringan kandidat."
+    )
+    st.markdown(f"##### Top {len(top_skill_names)} keterampilan paling dibutuhkan")
     fig_bar = px.bar(
         df_top,
         x="job_count",
@@ -469,7 +481,7 @@ def _render_skills_tab(data: Dict[str, Any]) -> None:
     st.plotly_chart(fig_bar, use_container_width=True)
 
     st.markdown("---")
-    sub_tree, sub_heat = st.tabs(["🌳 Treemap Hierarki Kategori ➔ Skill", "🔥 Heatmap Skill Lintas Kategori"])
+    sub_tree, sub_heat = st.tabs(["Treemap kategori ke skill", "Heatmap skill lintas kategori"])
     with sub_tree:
         df_tree = df_f.sort_values("job_count", ascending=False).head(80)
         fig_tree = px.treemap(
@@ -526,7 +538,7 @@ def _render_model_tab(data: Dict[str, Any]) -> None:
 
     c1, c2 = st.columns([1.45, 1.0])
     with c1:
-        st.markdown("##### 📊 Komparasi Metrik Evaluasi (Supabase SQL View)")
+        st.markdown("##### Komparasi metrik evaluasi")
         metric_map = {
             "accuracy": "Accuracy",
             "top2_accuracy": "Top-2 Accuracy",
@@ -558,7 +570,7 @@ def _render_model_tab(data: Dict[str, Any]) -> None:
         st.plotly_chart(fig_m, use_container_width=True)
 
     with c2:
-        st.markdown("##### ⏱️ Waktu Training & Inferensi (Detik)")
+        st.markdown("##### Waktu training dan inferensi (detik)")
         time_map = {"training_time_sec": "Training (s)", "inference_time_sec": "Inference (s)"}
         t_cols = [c for c in time_map if c in df_perf.columns and df_perf[c].notna().any()]
         if t_cols:
@@ -584,7 +596,7 @@ def _render_model_tab(data: Dict[str, Any]) -> None:
 
     if not df_runs.empty and {"run_id", "accuracy", "f1_weighted"}.issubset(df_runs.columns):
         st.markdown("---")
-        st.markdown("##### 🧪 Eksperimen 6 Kandidat Pipeline PySpark (3 Set Fitur × 2 Algoritma)")
+        st.markdown("##### Eksperimen 6 kandidat pipeline PySpark")
         df_r = df_runs.copy()
         df_r["Status"] = df_r.get("selected", False).map(lambda x: "Winner (Terpilih)" if bool(x) else "Kandidat")
         fig_runs = px.bar(
@@ -604,7 +616,7 @@ def _render_model_tab(data: Dict[str, Any]) -> None:
 
     if not df_rep.empty and "F1-Score" in df_rep.columns:
         st.markdown("---")
-        st.markdown("##### 📋 Performa Model per Kategori Pekerjaan")
+        st.markdown("##### Performa model per kategori pekerjaan")
         r_left, r_right = st.columns([1.1, 1.0])
         with r_left:
             df_rep_sorted = df_rep.sort_values("F1-Score", ascending=True)
@@ -692,7 +704,7 @@ def _render_prediction_tab(data: Dict[str, Any]) -> None:
 
     c_left, c_right = st.columns([1.15, 1.0])
     with c_left:
-        st.markdown("##### ✅ Akurasi Prediksi per Kategori (Benar vs Salah)")
+        st.markdown("##### Akurasi prediksi per kategori (benar vs salah)")
         acc_mode = st.radio("Mode Tampilan Akurasi:", ["Jumlah Lowongan", "Persentase Akurasi (100%)"], horizontal=True, key="prd_acc_mode")
         eval_cat = df_f[df_f["is_correct"].isin([True, False])].copy()
         if not eval_cat.empty:
@@ -730,7 +742,7 @@ def _render_prediction_tab(data: Dict[str, Any]) -> None:
     with c_right:
         multi_dates = not df_trends.empty and "prediction_date" in df_trends.columns and df_trends["prediction_date"].nunique() > 1
         if multi_dates:
-            st.markdown("##### 📈 Tren Prediksi Harian per Kategori")
+            st.markdown("##### Tren prediksi harian per kategori")
             tr_f = df_trends[df_trends["predicted_category"].isin(sel_cats)]
             fig_tr = px.line(
                 tr_f,
@@ -744,7 +756,7 @@ def _render_prediction_tab(data: Dict[str, Any]) -> None:
             fig_tr.update_layout(height=475, margin=dict(l=10, r=10, t=30, b=20))
             st.plotly_chart(fig_tr, use_container_width=True)
         else:
-            st.markdown("##### 📊 Jumlah Prediksi & Rata-rata Confidence")
+            st.markdown("##### Jumlah prediksi dan rata-rata confidence")
             cat_stats = (
                 df_f.groupby("predicted_category", as_index=False)
                 .agg(total_predictions=("job_id", "count"), avg_conf=("confidence", "mean"))
@@ -782,7 +794,7 @@ def _render_prediction_tab(data: Dict[str, Any]) -> None:
             st.plotly_chart(fig_combo, use_container_width=True)
 
     st.markdown("---")
-    st.markdown("##### 🔍 Eksplorasi & Audit Sampel Prediksi")
+    st.markdown("##### Eksplorasi dan audit sampel prediksi")
     search_title = st.text_input("Cari Judul Pekerjaan atau Lokasi:", placeholder="Ketik kata kunci (mis. Engineer, Jakarta, Barista)...", key="prd_search")
     df_table = df_f.copy()
     if search_title.strip():
@@ -863,36 +875,35 @@ def _render_static_png_mode() -> None:
 
 def render_interactive_analytics_page() -> None:
     """Render the main 4-dashboard interactive web analytics page."""
-    st.markdown("## 🌐 Interactive Job Market & ML Analytics")
+    st.markdown("## Analitik pasar kerja dan rekrutmen")
     st.markdown(
-        "Dashboard web interaktif berbasis **Supabase SQL Views & Plotly** yang menggantikan gambar statis Tableau "
-        "(mendukung filter silang, peta provinsi Indonesia interaktif, treemap skill, dan audit prediksi)."
+        "Ringkasan kebutuhan pasar kerja, keterampilan yang paling dicari, dan performa model klasifikasi dari Supabase SQL Views."
     )
 
     c_mode, c_src, c_ref = st.columns([2.2, 1.3, 0.7])
     with c_mode:
         view_mode = st.radio(
-            "Mode Tampilan:",
-            ["🌐 Web Interaktif (Plotly)", "🔗 Embed Tableau Public / Cloud", "🖼️ Pratinjau Statis Tableau (.png)"],
+            "Mode tampilan:",
+            ["Web interaktif", "Embed Tableau", "Pratinjau PNG Tableau"],
             horizontal=True,
             key="analytics_view_mode",
         )
     with c_src:
         src_choice = st.selectbox(
-            "Sumber Data:",
+            "Sumber data:",
             ["Supabase Live (Fallback CSV)", "CSV Lokal (Cepat)"],
             key="analytics_data_src",
         )
     with c_ref:
         st.markdown("<div style='height: 27px;'></div>", unsafe_allow_html=True)
-        if st.button("🔄 Refresh Data", use_container_width=True):
+        if st.button("Refresh data", use_container_width=True):
             load_analytics_views.clear()
             st.rerun()
 
-    if view_mode == "🔗 Embed Tableau Public / Cloud":
+    if view_mode == "Embed Tableau":
         _render_tableau_embed_mode()
         return
-    if view_mode == "🖼️ Pratinjau Statis Tableau (.png)":
+    if view_mode == "Pratinjau PNG Tableau":
         _render_static_png_mode()
         return
 
@@ -900,13 +911,13 @@ def render_interactive_analytics_page() -> None:
     with st.spinner("Memuat data analitik..."):
         data = load_analytics_views(prefer_supabase=prefer_supa)
 
-    st.caption(f"📡 **Sumber Aktif:** {data['source_label']}")
+    st.caption(f"Sumber aktif: {data['source_label']}")
 
     tab_mkt, tab_sk, tab_mod, tab_prd = st.tabs([
-        "🗺️ 1. Job Market & Peta",
-        "🛠️ 2. Skills Analysis",
-        "🏆 3. Model Performance",
-        "🎯 4. Prediction Analytics",
+        "1. Pasar kerja dan peta",
+        "2. Keterampilan",
+        "3. Performa model",
+        "4. Analitik prediksi",
     ])
     with tab_mkt:
         _render_market_tab(data)
