@@ -134,6 +134,22 @@ class CsvJobRepository:
         return {"type": "FeatureCollection", "features": []}
 
 
+EXPERIENCE_LABELS: Dict[str, str] = {
+    "0-1": "Entry / Fresh Grad (0-1 thn)",
+    "1-3": "Junior (1-3 thn)",
+    "3-5": "Mid-Level (3-5 thn)",
+    "5+": "Senior (5+ thn)",
+    "5-10": "Senior (5+ thn)",
+    "10+": "Senior (5+ thn)",
+    "unknown": "Tidak Dicantumkan",
+}
+
+
+def format_experience_level(val: object) -> str:
+    raw = str(val).strip() if val is not None else ""
+    return EXPERIENCE_LABELS.get(raw, "Tidak Dicantumkan" if not raw or raw.lower() == "nan" else raw)
+
+
 def _normalize_jobs_dataframe(df: pd.DataFrame, source_kind: str) -> pd.DataFrame:
     """Normalize schema differences between full dataset and cloud fallback."""
     out = df.copy()
@@ -160,6 +176,8 @@ def _normalize_jobs_dataframe(df: pd.DataFrame, source_kind: str) -> pd.DataFram
             out[col] = default
         else:
             out[col] = out[col].fillna(default).astype(str)
+
+    out["experience_level"] = out["experience_level"].map(format_experience_level)
 
     out["salary_min"] = pd.to_numeric(out.get("salary_min"), errors="coerce")
     out["salary_max"] = pd.to_numeric(out.get("salary_max"), errors="coerce")

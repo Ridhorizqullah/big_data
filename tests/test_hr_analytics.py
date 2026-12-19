@@ -93,6 +93,8 @@ class TestHRAnalyticsService(unittest.TestCase):
         self.assertAlmostEqual(kpis.median_salary_mid, 8_000_000.0)
         self.assertEqual(kpis.top_category, "IT & Engineering")
         self.assertAlmostEqual(kpis.multi_role_pct, 25.0)
+        self.assertIn("Junior (1-3 thn)", set(self.svc.jobs_df["experience_level"]))
+        self.assertIn("Entry / Fresh Grad (0-1 thn)", set(self.svc.jobs_df["experience_level"]))
 
     def test_empty_filter_returns_zero_kpis(self) -> None:
         empty = self.svc.filter_jobs(JobFilter(categories=("NonExistent",)))
